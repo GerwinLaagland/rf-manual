@@ -35,22 +35,32 @@ To contribute, fork the repository, make your changes, and open a
 
 ## Setting up development environment
 
+See the [manual maintenance notes](doc/manual/README.md) for generated content,
+theme and PDF changes, and accessibility checks to run on the local preview.
+
 ### Prerequisites
 
 - **Python 3.13** or higher
 
 ### Installing dependencies
 
-Create a Python virtual environment (with `venv`, `uv`, or another tool of your
-choice) and run the commands below within it. Before installation, make sure your
-working directory is the repository root containing `requirements.txt`.
+From the repository root, create a virtual environment with
+`python -m venv .venv`. Use `python3` if that is your Python 3 command.
+Activate the environment for your shell.
+
+- In Bash on Linux or macOS, run `source .venv/bin/activate`.
+- In PowerShell on Windows, run `.\.venv\Scripts\Activate.ps1`.
+- In Command Prompt on Windows, run `.venv\Scripts\activate.bat`.
+
+If PowerShell blocks the activation script, run the commands below using
+`.\.venv\Scripts\python.exe` and `.\.venv\Scripts\properdocs.exe` directly.
 
 #### Install dependencies
 
     python -m pip install --upgrade pip
     python -m pip install -r requirements.txt
 
-#### Verify the ProPerdocs installation
+#### Verify the ProperDocs installation
 
     properdocs --version
 
@@ -74,11 +84,23 @@ Example output:
 Open the [local preview](http://127.0.0.1:8000/manual/) in your browser.
 The preview updates as you modify the pages.
 
-#### Optional: generate API documentation and PDF
+#### Stopping the preview server
+
+To stop the development server, use the key combination:
+
+    Ctrl + C
+
+### Optional generated content
 
 API and PDF generation are both disabled by default to keep local builds fast.
-Each build logs whether they are enabled and how to turn them on.
-To preview the generated API documentation:
+Each build logs whether they are enabled and how to turn them on. You can
+enable both variables in the same build, as the publishing workflows do.
+
+Replace `properdocs serve` with `properdocs build` to build without starting the
+preview server. Restart the server after changing these variables. Unset them
+to return to fast local builds.
+
+#### Generate the Python API documentation
 
 Linux/macOS (Bash)
 
@@ -93,37 +115,32 @@ Windows (Command Prompt)
 
     set "GENERATE_API_DOCS=1" && properdocs serve
 
-To preview both the generated API documentation and the manual PDF, first
-[install the PDF browser](doc/manual/README.md#manual-pdf), then enable both:
+Any non-empty value for the older `DO_NOT_GENERATE_API_DOCS` variable overrides
+`GENERATE_API_DOCS` and disables API generation.
+
+#### Generate the manual PDF
+
+Install Chromium once in your development environment. On Linux, add
+`--with-deps` if you also need Chromium's system libraries.
+
+    python -m playwright install --only-shell chromium
 
 Linux/macOS (Bash)
 
-    GENERATE_API_DOCS=1 GENERATE_PDF=1 properdocs serve
+    GENERATE_PDF=1 properdocs serve
 
 Windows (PowerShell)
 
-    $env:GENERATE_API_DOCS = '1'
     $env:GENERATE_PDF = '1'
     properdocs serve
 
 Windows (Command Prompt)
 
-    set "GENERATE_API_DOCS=1" && set "GENERATE_PDF=1" && properdocs serve
+    set "GENERATE_PDF=1" && properdocs serve
 
-Replace `properdocs serve` with `properdocs build` to build without starting the
-preview server. Restart an existing preview server after changing these variables.
-
-Both publishing workflows explicitly enable both options. The PDF links to online
-library keyword documentation and the Python API reference; it does not require
-API generation. Unset the variables to return to fast local
-builds. The older `DO_NOT_GENERATE_API_DOCS` variable is still honored: any
-non-empty value overrides `GENERATE_API_DOCS` and disables API generation.
-
-### Stopping the preview server
-
-To stop the development server, use the key combination:
-
-    Ctrl + C
+Open the PDF from the download link in the manual's navigation. PDF export
+works independently of API generation and links to the online library keyword
+documentation and Python API reference.
 
 ## Getting help
 

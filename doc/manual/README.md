@@ -3,6 +3,18 @@
 The manual uses Material for MkDocs through ProperDocs. Styles and scripts live
 in `docs/assets/`; template overrides live in `overrides/`.
 
+## Generated content
+
+`properdocs build` and `properdocs serve` generate the translations appendix
+and built-in language list from `src/robot/conf/languages.py`. To export the
+populated Markdown separately, run
+`python doc/manual/docs/appendix/update_translations.py --output-dir OUTPUT`
+from the project root.
+
+The build also copies the installation page from `INSTALL.md`, generates
+standard library documentation with Libdoc, and generates the API reference
+and its navigation from `src/robot`.
+
 ## Stylesheets
 
 `properdocs.yml` loads the stylesheets in this order:
@@ -16,6 +28,19 @@ in `docs/assets/`; template overrides live in `overrides/`.
 
 Keep `page-toc.css` after `extra.css` to override shared disclosure styles.
 
+## External links
+
+`external-links.js` adds Material's bundled Octicons external-link symbol to
+article text links outside this manual. It runs on `document$`, like the navigation
+adapter, and skips links already marked. The template and accessible description
+live in `overrides/main.html`; icon size and spacing live in `extra.css`.
+
+The boundary uses the current origin and the configured `site_url` path, with
+mike's canonical version suffix removed so all manual versions stay internal.
+Other projects on the same host are external. Email links, image links, code
+blocks and navigation controls are excluded. Link targets and existing styles
+stay unchanged. Without JavaScript, links keep their normal behavior.
+
 ## Navigation
 
 Match Material's breakpoints: `60em` for the right TOC and `76.25em` for the
@@ -25,7 +50,8 @@ primary sidebar; use `59.9375em` and `76.1875em` for maximum-width queries.
   [RFCP syllabus](https://robotframework.org/robotframework-RFCP-syllabus/docs/overview).
   Its host must be the first `.md-header__topic` for Material's mike integration.
 - Select the bundled Octicons theme icons in `properdocs.yml`. Material handles
-  system preference and saved choices.
+  system preference and saved choices. The toggle cycles through light, dark,
+  and system default. Keep palette indices stable to preserve saved choices.
 - Reinitialize page controls through `document$` after instant navigation.
   Keep labels and the native mobile TOC usable without JavaScript.
 - Contain focus only in the open drawer, restore changed `inert` states, and use

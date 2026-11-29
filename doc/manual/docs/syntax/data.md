@@ -442,7 +442,7 @@ meant to be edited manually. Its most important use cases are:
 
 #### Converting suite to JSON
 
-A suite structure can be serialized into JSON by using the [TestSuite.to_json](https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.html#robot.running.model.TestSuite.to_json)
+A suite structure can be serialized into JSON by using the [TestSuite.to_json](https://robot-framework.readthedocs.io/en/master/autodoc/robot.model.html#robot.model.modelobject.ModelObject.to_json)
 method. When used without arguments, it returns JSON data as a string, but
 it also accepts a path or an open file where to write JSON data along with
 configuration options related to JSON formatting:
@@ -465,7 +465,7 @@ or some other format yourself, you can use [TestSuite.to_dict](https://robot-fra
 
 #### Creating suite from JSON
 
-A suite can be constructed from JSON data using the [TestSuite.from_json](https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.html#robot.running.model.TestSuite.from_json)
+A suite can be constructed from JSON data using the [TestSuite.from_json](https://robot-framework.readthedocs.io/en/master/autodoc/robot.model.html#robot.model.modelobject.ModelObject.from_json)
 method. It works both with JSON strings and paths to JSON files:
 
 ```python
@@ -481,7 +481,7 @@ suite = TestSuite.from_json('{"name": "Suite", "tests": [{"name": "Test"}]}')
 suite.run(output='example.xml')
 ```
 
-If you have data as a Python dictionary, you can use [TestSuite.from_dict](https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.html#robot.running.model.TestSuite.from_dict)
+If you have data as a Python dictionary, you can use [TestSuite.from_dict](https://robot-framework.readthedocs.io/en/master/autodoc/robot.model.html#robot.model.modelobject.ModelObject.from_dict)
 instead. Regardless of how a suite is recreated, it exists only in memory and
 original data files on the file system are not recreated.
 
@@ -810,36 +810,9 @@ globally with the `--language`{.option} option.
 The following languages are supported out-of-the-box. Click the language name
 to see the actual translations:
 
-<!-- START GENERATED CONTENT -->
+<!-- START GENERATED BUILT-IN LANGUAGES -->
 
-
-- [Arabic (ar)](../appendix/translations.md#arabic-ar)
-- [Bulgarian (bg)](../appendix/translations.md#bulgarian-bg)
-- [Bosnian (bs)](../appendix/translations.md#bosnian-bs)
-- [Czech (cs)](../appendix/translations.md#czech-cs)
-- [German (de)](../appendix/translations.md#german-de)
-- [Spanish (es)](../appendix/translations.md#spanish-es)
-- [Finnish (fi)](../appendix/translations.md#finnish-fi)
-- [French (fr)](../appendix/translations.md#french-fr)
-- [Hindi (hi)](../appendix/translations.md#hindi-hi)
-- [Italian (it)](../appendix/translations.md#italian-it)
-- [Japanese (ja)](../appendix/translations.md#japanese-ja)
-- [Korean (ko)](../appendix/translations.md#korean-ko)
-- [Dutch (nl)](../appendix/translations.md#dutch-nl)
-- [Polish (pl)](../appendix/translations.md#polish-pl)
-- [Portuguese (pt)](../appendix/translations.md#portuguese-pt)
-- [Brazilian Portuguese (pt-BR)](../appendix/translations.md#brazilian-portuguese-pt-br)
-- [Romanian (ro)](../appendix/translations.md#romanian-ro)
-- [Russian (ru)](../appendix/translations.md#russian-ru)
-- [Swedish (sv)](../appendix/translations.md#swedish-sv)
-- [Thai (th)](../appendix/translations.md#thai-th)
-- [Turkish (tr)](../appendix/translations.md#turkish-tr)
-- [Ukrainian (uk)](../appendix/translations.md#ukrainian-uk)
-- [Vietnamese (vi)](../appendix/translations.md#vietnamese-vi)
-- [Chinese Simplified (zh-CN)](../appendix/translations.md#chinese-simplified-zh-cn)
-- [Chinese Traditional (zh-TW)](../appendix/translations.md#chinese-traditional-zh-tw)
-
-<!-- END GENERATED CONTENT -->
+<!-- END GENERATED BUILT-IN LANGUAGES -->
 All these translations have been provided by the awesome Robot Framework
 community. If a language you are interested in is not included, you can
 consider [contributing](#contributing-translations) it!

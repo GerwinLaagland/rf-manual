@@ -12,6 +12,7 @@ docs_dir: doc/manual/docs
 # API/PDF generation is opt-in; see README.md for the environment toggles.
 hooks:
   - doc/manual/pdf.py
+  - doc/manual/docs/appendix/update_translations.py
 watch:
   - INSTALL.md
   - src/robot/
@@ -76,6 +77,7 @@ extra_css:
 
 extra_javascript:
   - assets/navigation.js
+  - assets/external-links.js
 
 theme:
   name: material
@@ -84,6 +86,9 @@ theme:
   icon:
     logo: simple/robotframework
     repo: fontawesome/brands/github
+    admonition:
+      note: octicons/note-16
+      tip: octicons/light-bulb-16
   custom_dir: doc/manual/overrides
   features:
     - content.action.edit
@@ -116,6 +121,12 @@ theme:
       scheme: slate
       toggle:
         icon: octicons/moon-24
+        name: Switch to system default
+    # Append system default to preserve saved light/dark palette indices.
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      toggle:
+        icon: octicons/device-desktop-24
         name: Switch to light mode
 
 plugins:
@@ -126,6 +137,8 @@ plugins:
   - autorefs
   - exclude:
       glob:
+        - appendix/update_translations.py
+        - appendix/__pycache__/update_translations.*.pyc
         - api/generate.py
         - install/generate.py
         - libraries/generate.py

@@ -7,14 +7,14 @@ import html
 import logging
 import os
 import posixpath
+from copy import copy
+from importlib.resources import files
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
 from urllib.parse import quote, unquote, urljoin, urlsplit
 
 log = logging.getLogger("properdocs.manual_pdf")
-SIZE_TOKEN = "__MANUAL_PDF_SIZE__"
-_pages = []
 
 
 def on_config(config):
@@ -30,40 +30,12 @@ def on_config(config):
         log.info("Manual PDF generation: disabled (set GENERATE_PDF=1 to enable)")
 
 
-def on_nav(nav, config, **kwargs):
-    _pages.clear()
-    if not config.extra["manual_pdf"]["enabled"]:
+def on_template_context(context, *, config, **kwargs):
+    pdf = config.extra["manual_pdf"]
+    if not pdf["enabled"] or "size" in pdf:
         return
-    for page in nav.pages:
-        ancestors = list(page.ancestors)
-        top = ancestors[-1] if ancestors else page
-        section = top if top.is_section else None
-        # section-index merges each overview page with its parent section.
-        # The overview is then the section itself, not its first child bundle.
-        overview = section
-        if section and not section.is_page:
-            overview = next(
-                (
-                    child
-                    for child in section.children
-                    if child.is_page and child.is_index
-                ),
-                None,
-            )
-        _pages.append(
-            {
-                "url": page.url,
-                "file": page.file.dest_uri,
-                "section": section.title if section else None,
-                "section_index": page is overview,
-                "label": page.title if section is None else None,
-            }
-        )
-
-
-def on_post_build(config):
-    if not config.extra["manual_pdf"]["enabled"]:
-        return
+    # ProperDocs has resolved page content and copied assets before rendering
+    # Material's static templates, including the 404 page.
     started = perf_counter()
     site = Path(config.site_dir)
     deployment = os.environ.get("MIKE_DOCS_VERSION")
@@ -76,17 +48,13 @@ def on_post_build(config):
     if deployment:
         # mike's canonical_version may point at latest even in a dev build.
         online_url = urljoin(online_url, "../" + quote(deployment, safe="") + "/")
-    output = site / config.extra["manual_pdf"]["url"]
-    generate_pdf(site, list(_pages), output, version, online_url)
-    size = f"{output.stat().st_size / (1024 * 1024):.1f} MB"
-    for item in _pages:
-        path = site / item["file"]
-        rendered = path.read_text(encoding="utf-8")
-        path.write_text(rendered.replace(SIZE_TOKEN, size), encoding="utf-8")
+    output = site / pdf["url"]
+    generate_pdf(site, context["nav"].pages, output, version, online_url)
+    pdf["size"] = f"{output.stat().st_size / (1024 * 1024):.1f} MB"
     log.info(
         "Manual PDF: %s, %s, generated in %.1f s",
         output,
-        size,
+        pdf["size"],
         perf_counter() - started,
     )
 
@@ -105,28 +73,54 @@ def _path(url):
 
 def _articles(site, pages):
     from bs4 import BeautifulSoup
-    from bs4.filter import SoupStrainer
 
     articles = []
-    # Reference documentation stays online. Include the Libraries overview,
-    # whose links lead readers to each library's generated keyword reference.
-    pages = [
-        entry
-        for entry in pages
-        if _path(entry["url"]).split("/", 1)[0] != "api"
-        and not _path(entry["url"]).startswith("libraries/")
-    ]
-    log.info("Collecting %s manual articles", len(pages))
-    for entry in pages:
-        soup = BeautifulSoup(
-            (site / entry["file"]).read_text(encoding="utf-8"),
-            "html.parser",
-            parse_only=SoupStrainer("article"),
+    for page in pages:
+        source = page.file.src_uri
+        # Keep the Libraries overview. Generated reference pages stay online.
+        if source.startswith("api/") or (
+            source.startswith("libraries/") and source != "libraries/index.md"
+        ):
+            continue
+        if page.content is None:
+            # Incremental builds skip rendering unchanged pages.
+            output = (site / page.file.dest_uri).read_text(encoding="utf-8")
+            article = BeautifulSoup(output, "html.parser").select_one(
+                "article.md-content__inner"
+            )
+            if article is None:
+                raise ValueError(f"Missing manual article: {source}")
+        else:
+            soup = BeautifulSoup(f"<article>{page.content}</article>", "html.parser")
+            article = soup.article
+            if article.h1 is None:
+                heading = soup.new_tag("h1", string=page.title)
+                article.insert(0, heading)
+
+        ancestors = list(page.ancestors)
+        top = ancestors[-1] if ancestors else page
+        section = top if top.is_section else None
+        # section-index merges the overview page with its parent section.
+        overview = section
+        if section and not section.is_page:
+            overview = next(
+                (
+                    child
+                    for child in section.children
+                    if child.is_page and child.is_index
+                ),
+                None,
+            )
+        articles.append(
+            {
+                "url": page.url,
+                "source": source,
+                "article": article,
+                "section": section.title if section else None,
+                "section_index": page is overview,
+                "label": page.title if section is None else None,
+            }
         )
-        article = soup.select_one("article.md-content__inner")
-        if article is None:
-            raise ValueError(f"Missing manual article: {entry['file']}")
-        articles.append({**entry, "article": article})
     return articles
 
 
@@ -168,26 +162,33 @@ def _document(articles, base_url, online_url, version):
     """Namespace IDs and map cross-page links to in-document destinations."""
     from bs4 import BeautifulSoup
 
+    icon_file = files("material").joinpath(
+        "templates", ".icons", "octicons", "link-external-16.svg"
+    )
+    external_icon = BeautifulSoup(
+        icon_file.read_text(encoding="utf-8"), "html.parser"
+    ).svg
+    external_icon["class"] = "rf-external-link"
+    external_icon["aria-hidden"] = "true"
+
     online_url = online_url.rstrip("/") + "/"
     destinations = {}
     for index, entry in enumerate(articles):
         url, article = entry["url"], entry["article"]
         key = _path(url)
-        destinations[key, ""] = f"chapter-{index}"
+        chapter_id = f"chapter-{index}"
+        destinations[key, ""] = chapter_id
         title_node = article.find("h1")
-        seen = {}
+        if title_node is None:
+            raise ValueError(f"Missing chapter heading: {url}")
         for element in article.select("[id]"):
             old_id = element["id"]
-            seen[old_id] = seen.get(old_id, 0) + 1
-            new_id = f"chapter-{index}--{old_id}"
-            if seen[old_id] > 1:
-                new_id += f"--{seen[old_id]}"
-            if element is title_node:
-                new_id = f"chapter-{index}"
-            destinations.setdefault((key, old_id), new_id)
+            if (key, old_id) in destinations:
+                raise ValueError(f"Duplicate ID {old_id!r} in {entry['source']}")
+            new_id = chapter_id if element is title_node else f"{chapter_id}--{old_id}"
+            destinations[key, old_id] = new_id
             element["id"] = new_id
-        if title_node is not None and not title_node.has_attr("id"):
-            title_node["id"] = f"chapter-{index}"
+        title_node["id"] = chapter_id
 
     chapters = []
     for index, entry in enumerate(articles):
@@ -231,21 +232,30 @@ def _document(articles, base_url, online_url, version):
             for label in node.select(":scope > .tabbed-labels, :scope > input"):
                 label.decompose()
         for anchor in article.select("a[href]"):
-            href = anchor["href"]
-            resolved = urlsplit(urljoin("https://manual.invalid/" + url, href))
-            if resolved.netloc != "manual.invalid":
-                continue
-            target = destinations.get(
-                (_path(resolved.path), unquote(resolved.fragment))
+            resolved = urlsplit(
+                urljoin("https://manual.invalid/" + url, anchor["href"])
             )
-            if target:
-                anchor["href"] = "#" + target
-            else:
+            if resolved.netloc == "manual.invalid":
+                target = destinations.get(
+                    (_path(resolved.path), unquote(resolved.fragment))
+                )
+                if target:
+                    anchor["href"] = "#" + target
+                    continue
                 anchor["href"] = urljoin(online_url, resolved.path.lstrip("/"))
                 if resolved.query:
                     anchor["href"] += "?" + resolved.query
                 if resolved.fragment:
                     anchor["href"] += "#" + resolved.fragment
+            if (
+                urlsplit(anchor["href"]).scheme in ("http", "https")
+                and not anchor.find(["img", "svg"])
+                and not anchor.find_parent("pre")
+                and anchor.get_text(strip=True)
+            ):
+                anchor.append(copy(external_icon))
+                description = anchor.get("aria-describedby", "")
+                anchor["aria-describedby"] = f"{description} pdf-external-site".strip()
         for image in article.select("img[src]"):
             if "twemoji" in image.get("class", []):
                 # Use the original shortcode rather than a remote emoji asset.
@@ -254,9 +264,6 @@ def _document(articles, base_url, online_url, version):
                 continue
             image["src"] = urljoin(base_url + url, image["src"])
             image.attrs.pop("loading", None)
-        title_node = article.find("h1")
-        if title_node is None:
-            raise ValueError(f"Missing chapter heading: {url}")
         article["class"] = ["pdf-chapter", "md-typeset"]
         article["id"] = f"article-{index}"
         chapters.append(str(article))
@@ -269,16 +276,17 @@ def _document(articles, base_url, online_url, version):
 <link rel="stylesheet" href="{base_url}assets/highlight-light.css">
 <link rel="stylesheet" href="{base_url}assets/pdf.css">
 </head><body data-md-color-scheme="default">
+<span id="pdf-external-site" hidden>Opens online</span>
 <section class="pdf-cover">
   <p class="pdf-brand">Robot Framework®</p>
   <h1>Reference Manual</h1><p class="pdf-version">{safe_version}</p>
   <p class="pdf-rule"></p>
   <p>Installation · Syntax · Execution · Libraries · Extension interfaces</p>
   <p class="pdf-online-reference">
-    <a href="{html.escape(urljoin(online_url, 'libraries/'))}">
-      Library keyword reference (online)</a> ·
-    <a href="{html.escape(urljoin(online_url, 'api/'))}">
-      Python API reference (online)</a>
+    <a href="{html.escape(urljoin(online_url, 'libraries/'))}" aria-describedby="pdf-external-site">
+      Library keyword reference (online){external_icon}</a> ·
+    <a href="{html.escape(urljoin(online_url, 'api/'))}" aria-describedby="pdf-external-site">
+      Python API reference (online){external_icon}</a>
   </p>
   <p class="pdf-copyright">© Robot Framework Foundation</p>
 </section>

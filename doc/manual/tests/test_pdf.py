@@ -26,7 +26,11 @@ class PdfDocumentTest(unittest.TestCase):
 
     def document(self, *sources) -> BeautifulSoup:
         articles = [
-            {"url": url, "article": BeautifulSoup(source, "html.parser").article}
+            {
+                "url": url,
+                "source": f"{url}index.md",
+                "article": BeautifulSoup(source, "html.parser").article,
+            }
             for url, source in sources
         ]
         return BeautifulSoup(
@@ -49,7 +53,8 @@ class PdfDocumentTest(unittest.TestCase):
                 url=url,
                 title=title,
                 ancestors=[section],
-                file=SimpleNamespace(dest_uri=url + "index.html"),
+                file=SimpleNamespace(src_uri=url + "index.md"),
+                content=f"<h1>{title}</h1><h2>Details</h2>",
                 is_page=True,
                 is_index=is_index,
             )
@@ -58,25 +63,9 @@ class PdfDocumentTest(unittest.TestCase):
         chapter = page("extend/libraries/", "Creating test libraries", False)
         nested_index = page("extend/libdoc/", "Libdoc", True)
         section.children = [overview, chapter, nested_index]
-        self.addCleanup(pdf._pages.clear)
-        pdf.on_nav(
-            SimpleNamespace(pages=section.children),
-            SimpleNamespace(extra={"manual_pdf": {"enabled": True}}),
-        )
-        navigation = list(pdf._pages)
-        self.assertTrue(navigation[0]["section_index"])
-        self.assertFalse(navigation[2]["section_index"])
-
-        articles = [
-            {
-                **entry,
-                "article": BeautifulSoup(
-                    f"<article><h1>{item.title}</h1><h2>Details</h2></article>",
-                    "html.parser",
-                ).article,
-            }
-            for item, entry in zip(section.children, navigation, strict=True)
-        ]
+        articles = pdf._articles(Path(), section.children)
+        self.assertTrue(articles[0]["section_index"])
+        self.assertFalse(articles[2]["section_index"])
         document = BeautifulSoup(
             pdf._document(articles, "http://localhost/", "https://example.org/", "dev"),
             "html.parser",
@@ -111,7 +100,8 @@ class PdfDocumentTest(unittest.TestCase):
             title="Extend",
             url="extend/",
             ancestors=[],
-            file=SimpleNamespace(dest_uri="extend/index.html"),
+            file=SimpleNamespace(src_uri="extend/index.md"),
+            content="<h1>Extend</h1>",
             is_page=True,
             is_index=True,
             is_section=True,
@@ -121,28 +111,16 @@ class PdfDocumentTest(unittest.TestCase):
             title="Libdoc",
             url="extend/libdoc/",
             ancestors=[overview],
-            file=SimpleNamespace(dest_uri="extend/libdoc/index.html"),
+            file=SimpleNamespace(src_uri="extend/libdoc/index.md"),
+            content="<h1>Libdoc</h1>",
             is_page=True,
             is_index=True,
             is_section=False,
         )
         overview.children = [child]
-        self.addCleanup(pdf._pages.clear)
-        pdf.on_nav(
-            SimpleNamespace(pages=[overview, child]),
-            SimpleNamespace(extra={"manual_pdf": {"enabled": True}}),
-        )
-        self.assertEqual([p["section"] for p in pdf._pages], ["Extend", "Extend"])
-        self.assertEqual([p["section_index"] for p in pdf._pages], [True, False])
-        articles = [
-            {
-                **entry,
-                "article": BeautifulSoup(
-                    f"<article><h1>{p.title}</h1></article>", "html.parser"
-                ).article,
-            }
-            for p, entry in zip([overview, child], pdf._pages, strict=True)
-        ]
+        articles = pdf._articles(Path(), [overview, child])
+        self.assertEqual([entry["section"] for entry in articles], ["Extend", "Extend"])
+        self.assertEqual([entry["section_index"] for entry in articles], [True, False])
         contents = BeautifulSoup(pdf._contents(articles), "html.parser")
         self.assertEqual(
             [a.get_text() for a in contents.select(".pdf-toc-section > a")], ["Extend"]
@@ -151,37 +129,68 @@ class PdfDocumentTest(unittest.TestCase):
             [a.get_text() for a in contents.select(".pdf-toc-chapter > a")], ["Libdoc"]
         )
 
-    def test_cross_chapter_fragments_and_duplicate_ids(self):
+    def test_cross_chapter_fragments_and_shared_ids(self):
         document = self.document(
             (
                 "syntax/",
-                """<article><h1 id="overview">Syntax</h1>
-             <a href="../api/index.html#same">API heading</a>
-             <a href="#overview">This chapter</a></article>""",
+                """<article>
+                    <h1 id="overview">Syntax</h1>
+                    <p id="same">Syntax details</p>
+                    <a href="../api/index.html#same">API heading</a>
+                    <a href="#overview">This chapter</a>
+                </article>""",
             ),
             (
                 "api/",
-                """<article><h1 id="same">API</h1><p id="same">Repeated ID</p>
-             <a href="../syntax/">Syntax chapter</a></article>""",
+                """<article>
+                    <h1 id="same">API</h1>
+                    <a href="../syntax/">Syntax chapter</a>
+                </article>""",
             ),
         )
         ids = [node["id"] for node in document.select("[id]")]
         self.assertEqual(len(ids), len(set(ids)))
-        links = {
-            link.get_text(): str(link["href"]) for link in document.select("a[href]")
-        }
-        self.assertEqual(links["API heading"], "#chapter-1")
-        self.assertEqual(links["This chapter"], "#chapter-0")
-        self.assertEqual(links["Syntax chapter"], "#chapter-0")
-        self.assertEqual(self.element(document, links["API heading"]).name, "h1")
-        self.assertTrue(
-            all(
-                document.select_one(str(link["href"]))
-                for link in document.select('a[href^="#"]')
-            )
+        self.assertEqual(
+            [(link.get_text(), link["href"]) for link in document.select("main a")],
+            [
+                ("API heading", "#chapter-1"),
+                ("This chapter", "#chapter-0"),
+                ("Syntax chapter", "#chapter-0"),
+            ],
         )
+        self.assertEqual(self.element(document, "#chapter-1").name, "h1")
+        for link in document.select('a[href^="#"]'):
+            self.element(document, str(link["href"]))
+            self.assertIsNone(link.select_one(".rf-external-link"))
 
-    def test_collects_article_with_multiple_material_classes(self):
+    def test_duplicate_id_reports_source_page(self):
+        with self.assertRaisesRegex(
+            ValueError, "Duplicate ID 'same' in syntax/index.md"
+        ):
+            self.document(
+                (
+                    "syntax/",
+                    '<article><h1 id="same">Syntax</h1>'
+                    '<p id="same">Duplicate</p></article>',
+                )
+            )
+
+    def test_collects_resolved_page_content_before_theme_rendering(self):
+        page = SimpleNamespace(
+            url="",
+            ancestors=[],
+            is_section=False,
+            content='<p><a href="other/">Resolved link</a></p>',
+            title="Manual",
+            file=SimpleNamespace(src_uri="index.md"),
+        )
+        with TemporaryDirectory() as directory:
+            articles = pdf._articles(Path(directory), [page])
+        article = articles[0]["article"]
+        self.assertEqual(self.element(article, "h1").get_text(), "Manual")
+        self.assertEqual(self.element(article, "a")["href"], "other/")
+
+    def test_reuses_built_article_when_incremental_build_skips_page(self):
         with TemporaryDirectory() as directory:
             site = Path(directory)
             (site / "index.html").write_text(
@@ -190,30 +199,35 @@ class PdfDocumentTest(unittest.TestCase):
                 "<h1>Manual</h1><p>Article content</p></article>",
                 encoding="utf-8",
             )
-            pages = [
-                {"url": "", "file": "index.html"},
-                {"url": "api/", "file": "api/index.html"},
-                {"url": "api/robot/api/", "file": "api/robot/api/index.html"},
-            ]
-            articles = pdf._articles(site, pages)
+            page = SimpleNamespace(
+                url="",
+                title="Manual",
+                ancestors=[],
+                is_section=False,
+                content=None,
+                file=SimpleNamespace(src_uri="index.md", dest_uri="index.html"),
+            )
+            articles = pdf._articles(site, [page])
             self.assertEqual(len(articles), 1)
             self.assertIn("Article content", articles[0]["article"].get_text())
             self.assertNotIn("Website navigation", articles[0]["article"].get_text())
 
     def test_library_overview_is_included_without_keyword_reference_pages(self):
+        overview = SimpleNamespace(
+            url="libraries/",
+            title="Libraries",
+            ancestors=[],
+            is_section=False,
+            content='<h1>Libraries</h1><a href="BuiltIn.html#Log">BuiltIn</a>',
+            file=SimpleNamespace(src_uri="libraries/index.md"),
+        )
+        pages = [
+            overview,
+            SimpleNamespace(file=SimpleNamespace(src_uri="libraries/BuiltIn.md")),
+            SimpleNamespace(file=SimpleNamespace(src_uri="api/index.md")),
+        ]
         with TemporaryDirectory() as directory:
-            site = Path(directory)
-            (site / "libraries").mkdir()
-            (site / "libraries/index.html").write_text(
-                '<article class="md-content__inner"><h1>Libraries</h1>'
-                '<a href="BuiltIn.html#Log">BuiltIn</a></article>',
-                encoding="utf-8",
-            )
-            pages = [
-                {"url": "libraries/", "file": "libraries/index.html"},
-                {"url": "libraries/BuiltIn.html", "file": "libraries/BuiltIn.html"},
-            ]
-            articles = pdf._articles(site, pages)
+            articles = pdf._articles(Path(directory), pages)
             self.assertEqual(len(articles), 1)
             self.assertEqual(articles[0]["url"], "libraries/")
             document = BeautifulSoup(
@@ -248,7 +262,7 @@ class PdfDocumentTest(unittest.TestCase):
             )
         )
         self.assertTrue(self.element(document, "details").has_attr("open"))
-        self.assertFalse(document.select("[hidden]"))
+        self.assertFalse(document.select("main [hidden]"))
         image = self.element(document, "img")
         self.assertEqual(
             image["src"], "http://127.0.0.1:1234/extend/libdoc/example.png"
@@ -296,8 +310,7 @@ class PdfDocumentTest(unittest.TestCase):
         config = SimpleNamespace(extra={})
         with patch.dict("os.environ", {}, clear=True):
             pdf.on_config(config)
-            pdf.on_nav(SimpleNamespace(pages=[object()]), config)
-            pdf.on_post_build(config)
+            pdf.on_template_context({}, config=config)
         self.assertFalse(config.extra["manual_pdf"]["enabled"])
 
     def test_pdf_can_be_generated_independently_of_website_api_pages(self):
@@ -336,16 +349,17 @@ class PdfDocumentTest(unittest.TestCase):
         document = self.document(
             (
                 "syntax/",
-                """<article><h1>Syntax</h1>
-          <a href="../api/robot/api/#robot.api">Python API</a></article>""",
+                """<article>
+                    <h1>Syntax</h1>
+                    <a href="../api/robot/api/#robot.api">Python API</a>
+                </article>""",
             )
         )
-        link = next(
-            a for a in document.select("a[href]") if a.get_text() == "Python API"
-        )
+        link = self.element(document, "main a")
         self.assertEqual(
             link["href"], "https://example.org/manual/dev/api/robot/api/#robot.api"
         )
+        self.assertIsNotNone(link.select_one(".rf-external-link"))
         self.assertEqual(
             self.element(document, ".pdf-online-reference a:last-child")["href"],
             "https://example.org/manual/dev/api/",
@@ -363,7 +377,7 @@ class PdfDocumentTest(unittest.TestCase):
                 output.parent.mkdir(parents=True, exist_ok=True)
                 output.write_bytes(b"PDF fixture")
 
-            pdf._pages.clear()
+            context = {"nav": SimpleNamespace(pages=[])}
             for deployment, label in (
                 (None, "Development edition"),
                 ("dev", "Development edition"),
@@ -383,7 +397,12 @@ class PdfDocumentTest(unittest.TestCase):
                         with patch.object(
                             pdf, "generate_pdf", side_effect=write_pdf
                         ) as generate:
-                            pdf.on_post_build(config)
+                            pdf.on_template_context(context, config=config)
+                            self.assertEqual(
+                                config.extra["manual_pdf"]["size"], "0.0 MB"
+                            )
+                            pdf.on_template_context(context, config=config)
+                    generate.assert_called_once()
                     self.assertEqual(generate.call_args.args[-2], label)
                     filename = f"robot-framework-manual-{deployment or 'dev'}.pdf"
                     self.assertEqual(

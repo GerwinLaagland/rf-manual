@@ -35,9 +35,6 @@ To contribute, fork the repository, make your changes, and open a
 
 ## Setting up development environment
 
-See the [manual maintenance notes](doc/manual/README.md) for generated content,
-theme and PDF changes, and accessibility checks to run on the local preview.
-
 ### Prerequisites
 
 - **Python 3.13** or higher
@@ -84,13 +81,7 @@ Example output:
 Open the [local preview](http://127.0.0.1:8000/manual/) in your browser.
 The preview updates as you modify the pages.
 
-#### Stopping the preview server
-
-To stop the development server, use the key combination:
-
-    Ctrl + C
-
-### Optional generated content
+#### Optional generated content
 
 API and PDF generation are both disabled by default to keep local builds fast.
 Each build logs whether they are enabled and how to turn them on. You can
@@ -100,7 +91,7 @@ Replace `properdocs serve` with `properdocs build` to build without starting the
 preview server. Restart the server after changing these variables. Unset them
 to return to fast local builds.
 
-#### Generate the Python API documentation
+##### Generate the Python API documentation
 
 Linux/macOS (Bash)
 
@@ -118,7 +109,7 @@ Windows (Command Prompt)
 Any non-empty value for the older `DO_NOT_GENERATE_API_DOCS` variable overrides
 `GENERATE_API_DOCS` and disables API generation.
 
-#### Generate the manual PDF
+##### Generate the manual PDF
 
 Install Chromium once in your development environment. On Linux, add
 `--with-deps` if you also need Chromium's system libraries.
@@ -141,6 +132,15 @@ Windows (Command Prompt)
 Open the PDF from the download link in the manual's navigation. PDF export
 works independently of API generation and links to the online library keyword
 documentation and Python API reference.
+
+### Stopping the preview server
+
+To stop the development server, use the key combination:
+
+    Ctrl + C
+
+See the [manual maintenance notes](doc/manual/README.md) for generated content,
+theme and PDF changes, and accessibility checks to run on the local preview.
 
 ## Getting help
 

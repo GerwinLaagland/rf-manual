@@ -33,8 +33,10 @@ and its size. Library keyword and Python API references are linked online.
 Print styles live in [pdf.css](docs/assets/pdf.css).
 
 Run `python -m unittest discover -s doc/manual/tests -v` after changing the
-exporter. Check the generated contents, bookmarks, links, tables, examples,
-and images.
+exporter. Use `properdocs build --strict` to check for broken links and anchors.
+The pull request workflow runs the tests and strict builds with the default
+settings and with both generators enabled. Check the generated PDF contents,
+bookmarks, links, tables, examples, and images.
 
 ## Theme maintenance
 

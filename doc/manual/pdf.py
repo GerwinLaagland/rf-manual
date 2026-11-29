@@ -39,18 +39,16 @@ def on_template_context(context, *, config, **kwargs):
     started = perf_counter()
     site = Path(config.site_dir)
     deployment = os.environ.get("MIKE_DOCS_VERSION")
-    version = (
-        f"Version {deployment}"
-        if deployment and deployment != "dev"
-        else "Development edition"
-    )
-    online_url = config.site_url.rstrip("/") + "/"
-    if deployment:
-        # mike's canonical_version may point at latest even in a dev build.
-        online_url = urljoin(online_url, "../" + quote(deployment, safe="") + "/")
+    edition = deployment or "dev"
+    version = "Development edition" if edition == "dev" else f"Version {edition}"
+    # Use the published version even when serving locally or building a mike alias.
+    online_url = urljoin(config.extra["manual_site_url"], quote(edition, safe="") + "/")
     output = site / pdf["url"]
     generate_pdf(site, context["nav"].pages, output, version, online_url)
     pdf["size"] = f"{output.stat().st_size / (1024 * 1024):.1f} MB"
+    # The 404 page can appear at any depth, so use the edition's root path.
+    base_path = urlsplit(online_url if deployment else config.site_url).path
+    pdf["static_url"] = urljoin(base_path, pdf["url"])
     log.info(
         "Manual PDF: %s, %s, generated in %.1f s",
         output,
@@ -61,14 +59,8 @@ def on_template_context(context, *, config, **kwargs):
 
 def _path(url):
     """Normalize directory and index.html links to the same document."""
-    path = posixpath.normpath(unquote(urlsplit(url).path)).lstrip("/")
-    if path == ".":
-        return ""
-    if path == "index.html":
-        return ""
-    if path.endswith("/index.html"):
-        path = path[: -len("index.html")]
-    return path.rstrip("/")
+    path = posixpath.normpath(unquote(urlsplit(url).path)).strip("/")
+    return "" if path in (".", "index.html") else path.removesuffix("/index.html")
 
 
 def _articles(site, pages):
@@ -93,6 +85,7 @@ def _articles(site, pages):
         else:
             soup = BeautifulSoup(f"<article>{page.content}</article>", "html.parser")
             article = soup.article
+            assert article is not None
             if article.h1 is None:
                 heading = soup.new_tag("h1", string=page.title)
                 article.insert(0, heading)
@@ -158,20 +151,8 @@ def _contents(articles):
     return "".join(rendered)
 
 
-def _document(articles, base_url, online_url, version):
-    """Namespace IDs and map cross-page links to in-document destinations."""
-    from bs4 import BeautifulSoup
-
-    icon_file = files("material").joinpath(
-        "templates", ".icons", "octicons", "link-external-16.svg"
-    )
-    external_icon = BeautifulSoup(
-        icon_file.read_text(encoding="utf-8"), "html.parser"
-    ).svg
-    external_icon["class"] = "rf-external-link"
-    external_icon["aria-hidden"] = "true"
-
-    online_url = online_url.rstrip("/") + "/"
+def _index_destinations(articles):
+    """Namespace IDs and index them before rewriting cross-chapter links."""
     destinations = {}
     for index, entry in enumerate(articles):
         url, article = entry["url"], entry["article"]
@@ -181,7 +162,7 @@ def _document(articles, base_url, online_url, version):
         title_node = article.find("h1")
         if title_node is None:
             raise ValueError(f"Missing chapter heading: {url}")
-        for element in article.select("[id]"):
+        for element in article.find_all(id=True):
             old_id = element["id"]
             if (key, old_id) in destinations:
                 raise ValueError(f"Duplicate ID {old_id!r} in {entry['source']}")
@@ -189,52 +170,75 @@ def _document(articles, base_url, online_url, version):
             destinations[key, old_id] = new_id
             element["id"] = new_id
         title_node["id"] = chapter_id
+    return destinations
 
+
+def _prepare_article(article, destinations, key, nest_headings):
+    """Remove web controls and prepare the article's accessibility markup."""
+    web_controls = {"headerlink", "md-content__button", "rf-page-toc", "md-clipboard"}
+    for node in article.find_all(True):
+        if node.decomposed:
+            continue  # Removing a control also discards its descendants.
+        classes = node.get("class", ())
+        if (
+            node.name == "script"
+            or not web_controls.isdisjoint(classes)
+            # The line-number gutter cannot stay aligned when code lines wrap.
+            or (node.name == "td" and "linenos" in classes)
+        ):
+            node.decompose()
+            continue
+        # Chromium uses accessibility heading levels to nest PDF bookmarks.
+        if nest_headings and node.name in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            node["aria-level"] = str(int(node.name[1]) + 1)
+        if node.name == "details":
+            node["open"] = ""
+        node.attrs.pop("hidden", None)
+        for attribute in ("aria-labelledby", "aria-describedby", "headers", "for"):
+            if attribute in node.attrs:
+                value = node[attribute]
+                values = value if isinstance(value, list) else value.split()
+                node[attribute] = " ".join(
+                    destinations.get((key, value), value) for value in values
+                )
+
+
+def _document(articles, base_url, online_url, version):
+    """Render the cover, contents and chapters into one printable document."""
+    from bs4 import BeautifulSoup
+
+    icon_file = files("material").joinpath(
+        "templates", ".icons", "octicons", "link-external-16.svg"
+    )
+    soup = BeautifulSoup(icon_file.read_text(encoding="utf-8"), "html.parser")
+    external_icon = soup.svg
+    if external_icon is None:
+        raise ValueError(f"Missing SVG in {icon_file}")
+    external_icon["class"] = "rf-external-link"
+    external_icon["aria-hidden"] = "true"
+
+    online_url = online_url.rstrip("/") + "/"
+    destinations = _index_destinations(articles)
     chapters = []
     for index, entry in enumerate(articles):
         url, article = entry["url"], entry["article"]
-        key = _path(url)
-        if entry.get("section") and not entry.get("section_index"):
-            # Chromium uses the accessibility heading levels for bookmarks.
-            # Keep the printed heading styles while nesting each chapter and
-            # its subheadings beneath the section overview in the PDF outline.
-            for heading in article.select("h1, h2, h3, h4, h5, h6"):
-                heading["aria-level"] = str(int(heading.name[1]) + 1)
-        for node in article.select(
-            "script, .headerlink, .md-content__button, .rf-page-toc, " ".md-clipboard"
-        ):
-            node.decompose()
-        for details in article.select("details"):
-            details["open"] = ""
-        for node in article.select("[hidden]"):
-            del node["hidden"]
-        for node in article.find_all(True):
-            for attribute in ("aria-labelledby", "aria-describedby", "headers", "for"):
-                if attribute in node.attrs:
-                    value = node[attribute]
-                    values = value if isinstance(value, list) else value.split()
-                    node[attribute] = " ".join(
-                        destinations.get((key, value), value) for value in values
-                    )
-        # The line-number column cannot stay aligned when long code lines wrap.
-        # Keep source IDs in the code; omit the decorative gutter in print.
-        for node in article.select("td.linenos"):
-            node.decompose()
-        for node in article.select(".tabbed-set"):
+        nest_headings = bool(entry.get("section")) and not entry.get("section_index")
+        _prepare_article(article, destinations, _path(url), nest_headings)
+        for node in article.find_all(class_="tabbed-set"):
             labels = node.select(":scope > .tabbed-labels label")
             blocks = node.select(":scope > .tabbed-content > .tabbed-block")
             for label, block in zip(labels, blocks, strict=True):
-                heading = BeautifulSoup("", "html.parser").new_tag(
-                    "p", attrs={"class": "pdf-tab-title"}
+                heading = soup.new_tag(
+                    "p",
+                    attrs={"class": "pdf-tab-title"},
+                    string=label.get_text(" ", strip=True),
                 )
-                heading.string = label.get_text(" ", strip=True)
                 block.insert(0, heading)
             for label in node.select(":scope > .tabbed-labels, :scope > input"):
                 label.decompose()
-        for anchor in article.select("a[href]"):
-            resolved = urlsplit(
-                urljoin("https://manual.invalid/" + url, anchor["href"])
-            )
+        manual_page_url = "https://manual.invalid/" + url
+        for anchor in article.find_all("a", href=True):
+            resolved = urlsplit(urljoin(manual_page_url, anchor["href"]))
             if resolved.netloc == "manual.invalid":
                 target = destinations.get(
                     (_path(resolved.path), unquote(resolved.fragment))
@@ -256,7 +260,7 @@ def _document(articles, base_url, online_url, version):
                 anchor.append(copy(external_icon))
                 description = anchor.get("aria-describedby", "")
                 anchor["aria-describedby"] = f"{description} pdf-external-site".strip()
-        for image in article.select("img[src]"):
+        for image in article.find_all("img", src=True):
             if "twemoji" in image.get("class", []):
                 # Use the original shortcode rather than a remote emoji asset.
                 # API notation such as :py: and :mm: otherwise becomes a flag.
@@ -283,9 +287,11 @@ def _document(articles, base_url, online_url, version):
   <p class="pdf-rule"></p>
   <p>Installation · Syntax · Execution · Libraries · Extension interfaces</p>
   <p class="pdf-online-reference">
-    <a href="{html.escape(urljoin(online_url, 'libraries/'))}" aria-describedby="pdf-external-site">
+    <a href="{html.escape(urljoin(online_url, 'libraries/'))}"
+       aria-describedby="pdf-external-site">
       Library keyword reference (online){external_icon}</a> ·
-    <a href="{html.escape(urljoin(online_url, 'api/'))}" aria-describedby="pdf-external-site">
+    <a href="{html.escape(urljoin(online_url, 'api/'))}"
+       aria-describedby="pdf-external-site">
       Python API reference (online){external_icon}</a>
   </p>
   <p class="pdf-copyright">© Robot Framework Foundation</p>

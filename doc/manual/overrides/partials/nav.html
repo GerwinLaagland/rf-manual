@@ -25,13 +25,14 @@
       {% set path = "__nav_" ~ loop.index %}
       {{ item.render(nav_item, path, 1) }}
     {% endfor %}
-    {% if config.extra.manual_pdf.enabled %}
+    {% set pdf = config.extra.manual_pdf %}
+    {% if pdf.enabled %}
       <li class="md-nav__item rf-manual-pdf">
-        <a class="md-nav__link rf-manual-pdf__link" href="{{ config.extra.manual_pdf.url | url }}">
+        <a class="md-nav__link rf-manual-pdf__link" href="{{ pdf.url | url if page else pdf.static_url }}">
           <span class="md-icon rf-manual-pdf__icon" aria-hidden="true">
             {% include ".icons/material/download.svg" %}
           </span>
-          <span class="rf-manual-pdf__text">Download manual (PDF)<small>{{ config.extra.manual_pdf.size }}</small></span>
+          <span class="rf-manual-pdf__text">Download manual (PDF)<small>{{ pdf.size }}</small></span>
         </a>
       </li>
     {% endif %}

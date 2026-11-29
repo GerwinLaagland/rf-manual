@@ -258,7 +258,7 @@ class PdfDocumentTest(unittest.TestCase):
             title=":py:" alt="flag">
           <a href="ExampleLibrary.py#example">Source</a>
           <a href="https://python.org/">Python</a>
-          <a class="headerlink" href="#missing">Permalink</a></article>""",
+          <a class="headerlink" href="#missing"><span>Permalink</span></a></article>""",
             )
         )
         self.assertTrue(self.element(document, "details").has_attr("open"))
@@ -365,12 +365,11 @@ class PdfDocumentTest(unittest.TestCase):
             "https://example.org/manual/dev/api/",
         )
 
-    def test_version_and_reference_links_use_deployment_instead_of_bundled_source(self):
+    def test_version_and_reference_links_use_published_version(self):
         with TemporaryDirectory() as directory:
             config = SimpleNamespace(
                 site_dir=directory,
-                site_url="https://example.org/manual/latest",
-                extra={},
+                extra={"manual_site_url": "https://example.org/manual/"},
             )
 
             def write_pdf(site, pages, output, version, online_url):
@@ -378,17 +377,14 @@ class PdfDocumentTest(unittest.TestCase):
                 output.write_bytes(b"PDF fixture")
 
             context = {"nav": SimpleNamespace(pages=[])}
-            for deployment, label in (
-                (None, "Development edition"),
-                ("dev", "Development edition"),
-                ("7.5", "Version 7.5"),
+            for deployment, label, site_url in (
+                (None, "Development edition", "https://example.org/manual/"),
+                (None, "Development edition", "http://localhost:8000/manual/"),
+                ("dev", "Development edition", "https://example.org/manual/latest/"),
+                ("7.5", "Version 7.5", "https://example.org/manual/latest/"),
             ):
-                with self.subTest(deployment=deployment):
-                    config.site_url = (
-                        "https://example.org/manual/latest"
-                        if deployment
-                        else "https://example.org/manual/"
-                    )
+                with self.subTest(deployment=deployment, site_url=site_url):
+                    config.site_url = site_url
                     environment = {"GENERATE_PDF": "1"}
                     if deployment:
                         environment["MIKE_DOCS_VERSION"] = deployment
@@ -412,12 +408,15 @@ class PdfDocumentTest(unittest.TestCase):
                         generate.call_args.args[2],
                         Path(directory) / "downloads" / filename,
                     )
-                    expected = (
-                        f"https://example.org/manual/{deployment}/"
-                        if deployment
-                        else config.site_url
+                    self.assertEqual(
+                        generate.call_args.args[-1],
+                        f"https://example.org/manual/{deployment or 'dev'}/",
                     )
-                    self.assertEqual(generate.call_args.args[-1], expected)
+                    base_path = f"/manual/{deployment}/" if deployment else "/manual/"
+                    self.assertEqual(
+                        config.extra["manual_pdf"]["static_url"],
+                        f"{base_path}downloads/{filename}",
+                    )
 
 
 if __name__ == "__main__":

@@ -21,6 +21,18 @@ html {
   }
 }
 
+/* API pages have wider sidebars for the object names (navigation.css):
+   14.5rem and, where the window has room, 18.2rem. */
+body:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-grid {
+  max-width: calc(1000px + 29rem);
+}
+
+@media screen and (min-width: 102em) {
+  body:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-grid {
+    max-width: calc(1000px + 35.1rem);
+  }
+}
+
 .md-content__inner {
   /* Limit line length to make longer paragraphs easier to follow. */
   max-width: 1000px;
@@ -110,12 +122,16 @@ html {
    Line numbers use a separate table column. Keep both columns aligned while
    leaving room for clickable line-number targets.
    ========================================================================== */
-.md-typeset .highlight {
+.md-typeset .highlight,
+.md-typeset .md-typeset__scrollwrap:has(> .md-typeset__table > table.messages) {
   margin-block: 1em;
   border: 1px solid rgb(var(--rf-700) / 0.25);
   border-radius: var(--rf-r-md);
-  overflow: hidden;
   background: var(--md-code-bg-color);
+}
+
+.md-typeset .highlight {
+  overflow: hidden;
 }
 
 .md-typeset .highlight > :is(.highlighttable, pre, .filename),
@@ -192,8 +208,10 @@ html {
   box-shadow: inset 2px 0 0 0 rgb(var(--rf-accent-indicator));
 }
 
-/* Monospace and a quiet tint distinguish inline code without link-like color. */
-.md-typeset code:not(pre code) {
+/* Monospace and a quiet tint distinguish inline code without link-like color.
+   Not mkdocstrings' type badges (`mod`, `class`, `meth`, ...), which keep
+   their own colours in the content as in the sidebars. */
+.md-typeset code:not(pre code, .doc-symbol) {
   font-family: var(--rf-ff-code);
   background: rgb(var(--rf-500) / 0.08);
   border-radius: var(--rf-r-sm);
@@ -234,6 +252,70 @@ html {
 .md-typeset .md-typeset__scrollwrap:focus-visible {
   outline: 2px solid rgb(var(--rf-accent-text));
   outline-offset: -2px;
+}
+
+/* Rendered log excerpts use the User Guide's monospace layout and severity cues. */
+.md-typeset .md-typeset__scrollwrap:has(> .md-typeset__table > table.messages) {
+  margin-inline: 0;
+  color: var(--rf-log-fg);
+  background: var(--rf-log-bg);
+}
+
+.md-typeset .md-typeset__table:has(> table.messages) {
+  display: block;
+  margin-bottom: 0;
+  padding-block: 0.25rem;
+}
+
+.md-typeset table.messages {
+  border-collapse: collapse;
+  font-family: var(--rf-ff-code);
+  /* The size of code blocks (Material's `pre`). */
+  font-size: 0.85em;
+}
+
+.md-typeset table.messages td {
+  padding: 0.1em 0.2em;
+  vertical-align: top;
+}
+
+.md-typeset table.messages td.time {
+  width: 7em;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.md-typeset table.messages td.level {
+  width: 5em;
+  text-align: center;
+}
+
+/* The level as a label, as in the log: small sans-serif capitals on a tinted
+   pill, WARN and ERROR in bold. */
+.md-typeset table.messages .label {
+  padding: 2px 5px;
+  font-family: var(--rf-ff-body);
+  font-size: 0.75em;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: var(--rf-log-label-fg);
+  background-color: var(--rf-log-label-bg);
+  border-radius: 3px;
+}
+
+.md-typeset table.messages .label:is(.warn, .error) {
+  font-weight: bold;
+}
+
+.md-typeset table.messages .label.warn {
+  color: var(--rf-log-warn-fg);
+  background-color: var(--rf-log-warn-bg);
+}
+
+.md-typeset table.messages .label.error {
+  letter-spacing: 0;
+  color: var(--rf-log-error-fg);
+  background-color: var(--rf-log-error-bg);
 }
 
 /* Rendered documentation examples preserve whitespace and scroll locally. */
@@ -390,6 +472,43 @@ html {
    one is an action, not part of the description, so it stays upright. */
 .md-typeset figcaption a {
   font-style: normal;
+}
+
+/* ============================================================================
+   API REFERENCE — mkdocstrings markup.
+   ========================================================================== */
+/* Module, class and function names are code: the code font, not OCR-A, and
+   without the tracking made for OCR-A. The heading keeps its size and colour. */
+.md-typeset .doc-heading .doc-object-name {
+  font-family: var(--rf-ff-code);
+  letter-spacing: normal;
+}
+
+/* A class's docstring and members are indented under its heading, with a
+   hairline, so that a long class's end is visible, as in the earlier Sphinx
+   docs. Module contents are not indented. */
+.md-typeset .doc-class > .doc-contents {
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid rgb(var(--rf-700) / 0.18);
+}
+
+/* The signature and docstring of a function or attribute are indented under
+   its heading too, but without a hairline: one per class is enough. A class's
+   signature lines up with its contents. */
+.md-typeset .doc-object:not(.doc-module, .doc-class) > .doc-contents {
+  padding-inline-start: 1rem;
+}
+
+.md-typeset .doc-object:not(.doc-module) > .doc-signature {
+  margin-inline-start: 1rem;
+}
+
+/* Cross-references to modules, classes, functions and types read as code, as
+   inline code does. Not those to a heading in a docstring (`<object>--<slug>`,
+   e.g. a library's "Example" section), nor those in code or containing it. */
+.md-typeset a.autorefs:not(code a, [href*="--"], :has(code)) {
+  font-family: var(--rf-ff-code);
+  font-size: 0.87em;
 }
 
 /* ============================================================================

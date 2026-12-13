@@ -84,7 +84,7 @@
     
       <link rel="stylesheet" href="../../../../assets/print.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/manual/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -171,17 +171,120 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="rf-header-page-title" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              robot.api.logger
-            
-          </span>
+          <a href="../../../.." class="rf-header-brand">Robot Framework<span class="rf-header-brand-mark">®</span><span class="rf-header-brand-manual"> Manual</span></a>
+          <span class="rf-header-chapter"><span class="rf-header-chapter-separator" aria-hidden="true">–</span><span class="md-ellipsis">API</span></span>
         </div>
       </div>
     </div>
     
+      <div class="md-header__topic rf-header-version"></div>
+    
+    
+      <a href="../../../../print_page/" target="_self" class="md-header__button md-icon rf-header-print" title="Print or save as PDF" aria-label="Print or save as PDF">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 8c1.66 0 3 1.34 3 3v6h-4v4H6v-4H2v-6c0-1.66 1.34-3 3-3h1V3h12v5zM8 5v3h8V5zm8 14v-4H8v4zm2-4h2v-4c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4h2v-2h12zm1-3.5c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1"/></svg>
+      </a>
+    
+    
       
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14m0-1.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 1 0 0 11m-5.657.157a.75.75 0 0 1 0 1.06l-1.768 1.768a.749.749 0 0 1-1.275-.326.75.75 0 0 1 .215-.734l1.767-1.768a.75.75 0 0 1 1.061 0M3.515 3.515a.75.75 0 0 1 1.06 0l1.768 1.768a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215L3.515 4.575a.75.75 0 0 1 0-1.06M12 0a.75.75 0 0 1 .75.75v2.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 12 0M4 12a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h2.5A.75.75 0 0 1 4 12m8 8a.75.75 0 0 1 .75.75v2.5a.75.75 0 0 1-1.5 0v-2.5A.75.75 0 0 1 12 20m12-8a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h2.5A.75.75 0 0 1 24 12m-6.343 5.657a.75.75 0 0 1 1.06 0l1.768 1.768a.75.75 0 0 1-.018 1.042.75.75 0 0 1-1.042.018l-1.768-1.767a.75.75 0 0 1 0-1.061m2.828-14.142a.75.75 0 0 1 0 1.06l-1.768 1.768a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l1.767-1.768a.75.75 0 0 1 1.061 0"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to system default"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to system default" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.768 3.96zl-.002-.005a9 9 0 0 0-.218-.779c-.13-.394.21-.8.602-.67q.435.144.855.328l.01.005A10.002 10.002 0 0 1 12 22a10 10 0 0 1-9.162-5.985l-.004-.01a10 10 0 0 1-.329-.855c-.13-.392.277-.732.67-.602q.386.126.78.218l.004.002A9 9 0 0 0 14.999 6a9 9 0 0 0-.231-2.04M16.5 6c0 5.799-4.701 10.5-10.5 10.5q-.64 0-1.26-.075A8.5 8.5 0 1 0 16.425 4.74q.075.62.075 1.259Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
         
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/robotframework/robotframework" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -365,114 +468,8 @@
     </ul>
   </div>
 </nav>
-      
-    
-    
-      <div class="md-header__topic rf-header-version"></div>
-    
-    
-      <a href="../../../../print_page/" target="_self" class="md-header__button md-icon" title="Print or save as PDF" aria-label="Print or save as PDF">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 8c1.66 0 3 1.34 3 3v6h-4v4H6v-4H2v-6c0-1.66 1.34-3 3-3h1V3h12v5zM8 5v3h8V5zm8 14v-4H8v4zm2-4h2v-4c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4h2v-2h12zm1-3.5c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1"/></svg>
-      </a>
-    
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14m0-1.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 1 0 0 11m-5.657.157a.75.75 0 0 1 0 1.06l-1.768 1.768a.749.749 0 0 1-1.275-.326.75.75 0 0 1 .215-.734l1.767-1.768a.75.75 0 0 1 1.061 0M3.515 3.515a.75.75 0 0 1 1.06 0l1.768 1.768a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215L3.515 4.575a.75.75 0 0 1 0-1.06M12 0a.75.75 0 0 1 .75.75v2.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 12 0M4 12a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h2.5A.75.75 0 0 1 4 12m8 8a.75.75 0 0 1 .75.75v2.5a.75.75 0 0 1-1.5 0v-2.5A.75.75 0 0 1 12 20m12-8a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h2.5A.75.75 0 0 1 24 12m-6.343 5.657a.75.75 0 0 1 1.06 0l1.768 1.768a.75.75 0 0 1-.018 1.042.75.75 0 0 1-1.042.018l-1.768-1.767a.75.75 0 0 1 0-1.061m2.828-14.142a.75.75 0 0 1 0 1.06l-1.768 1.768a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l1.767-1.768a.75.75 0 0 1 1.061 0"/></svg>
-      </label>
     
   
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to system default"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Switch to system default" for="__palette_2" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.768 3.96zl-.002-.005a9 9 0 0 0-.218-.779c-.13-.394.21-.8.602-.67q.435.144.855.328l.01.005A10.002 10.002 0 0 1 12 22a10 10 0 0 1-9.162-5.985l-.004-.01a10 10 0 0 1-.329-.855c-.13-.392.277-.732.67-.602q.386.126.78.218l.004.002A9 9 0 0 0 14.999 6a9 9 0 0 0-.231-2.04M16.5 6c0 5.799-4.701 10.5-10.5 10.5q-.64 0-1.26-.075A8.5 8.5 0 1 0 16.425 4.74q.075.62.075 1.259Z"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_2">
-    
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.954 17H2.75A1.75 1.75 0 0 1 1 15.25V3.75C1 2.784 1.784 2 2.75 2h18.5c.966 0 1.75.784 1.75 1.75v11.5A1.75 1.75 0 0 1 21.25 17h-6.204c.171 1.375.805 2.652 1.769 3.757A.752.752 0 0 1 16.25 22h-8.5a.75.75 0 0 1-.565-1.243c.964-1.105 1.598-2.382 1.769-3.757M21.5 3.75a.25.25 0 0 0-.25-.25H2.75a.25.25 0 0 0-.25.25v11.5c0 .138.112.25.25.25h18.5a.25.25 0 0 0 .25-.25ZM13.537 17h-3.074c-.126 1.266-.564 2.445-1.223 3.5h5.52c-.659-1.055-1.098-2.234-1.223-3.5"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-      
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/robotframework/robotframework" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
-  </div>
-  <div class="md-source__repository">
-    GitHub
-  </div>
-</a>
-      </div>
-    
-  </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -491,17 +488,18 @@
                     
 
 
+
   
 
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://robotframework.org/" title="Robot Framework" class="md-nav__button md-logo" aria-label="Robot Framework" data-md-component="logo">
+    <span class="md-nav__button md-logo" aria-hidden="true">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4.957 10.225a3.405 3.405 0 0 1 3.4-3.403 3.406 3.406 0 0 1 3.402 3.403 1.235 1.235 0 1 1-2.469 0 .932.932 0 0 0-1.865 0 1.234 1.234 0 1 1-2.468 0m14.086 5.717c0 .684-.552 1.236-1.234 1.236H6.357a1.234 1.234 0 0 1-1.234-1.236c0-.684.553-1.237 1.234-1.237H17.81c.682 0 1.234.553 1.234 1.237m-5.35-5.025a1.235 1.235 0 0 1 .333-1.714l2.862-1.933a1.23 1.23 0 0 1 1.715.328 1.235 1.235 0 0 1-.334 1.715l-2.862 1.933c-.545.383-1.335.238-1.715-.329m7.839 7.602a.88.88 0 0 1-.258.623l-2.128 2.127a.88.88 0 0 1-.623.258H5.477a.88.88 0 0 1-.623-.258l-2.128-2.127a.88.88 0 0 1-.258-.623V5.482a.88.88 0 0 1 .258-.623l2.128-2.128a.88.88 0 0 1 .623-.258h13.046a.88.88 0 0 1 .623.258l2.128 2.128a.88.88 0 0 1 .258.623zm1.81-15.083L20.565.658A2.25 2.25 0 0 0 18.977 0H5.022a2.25 2.25 0 0 0-1.588.658L.657 3.436A2.25 2.25 0 0 0 0 5.023v13.955c0 .595.237 1.166.658 1.587l2.778 2.778c.42.42.991.657 1.587.657h13.954a2.25 2.25 0 0 0 1.588-.657l2.778-2.778A2.24 2.24 0 0 0 24 18.977V5.023a2.25 2.25 0 0 0-.657-1.587"/></svg>
 
-    </a>
+    </span>
     Robot Framework
   </label>
   
@@ -1972,6 +1970,30 @@
     <span class="md-ellipsis">
       
         Example
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot.api.logger.LogLevel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;LogLevel
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot.api.logger.LOGLEVEL" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;LOGLEVEL
       
     </span>
   </a>
@@ -10534,6 +10556,30 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#robot.api.logger.LogLevel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;LogLevel
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot.api.logger.LOGLEVEL" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;LOGLEVEL
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#robot.api.logger.write" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10666,6 +10712,16 @@
       </li>
     
       <li>
+        <a href="#robot.api.logger.LogLevel"><code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;LogLevel</a>
+        
+      </li>
+    
+      <li>
+        <a href="#robot.api.logger.LOGLEVEL"><code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;LOGLEVEL</a>
+        
+      </li>
+    
+      <li>
         <a href="#robot.api.logger.write"><code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;write</a>
         
       </li>
@@ -10732,12 +10788,12 @@
 
         <p>Public logging API for test libraries.</p>
 <p>This module provides a public API for writing messages to the log file
-and the console. Test libraries can use this API like::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'My message'</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>instead of logging through the standard output like::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s1">'*INFO* My message'</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
+and the console. Test libraries can use this API like:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger--example-0-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger--line-0-1"><a id="robot.api.logger--example-0-1" name="robot.api.logger--example-0-1"></a><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'My message'</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<p>instead of logging through the standard output like:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger--example-1-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger--line-1-1"><a id="robot.api.logger--example-1-1" name="robot.api.logger--example-1-1"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'*INFO* My message'</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
 <p>In addition to a programmatic interface being cleaner to use, this API
 has a benefit that the log messages have accurate timestamps.</p>
 <p>If the logging methods are used when Robot Framework is not running,
@@ -10745,55 +10801,64 @@ the messages are redirected to the standard Python <code>logging</code> module
 using logger named <code>RobotFramework</code>.</p>
 <h3 id="robot.api.logger--log-levels">Log levels<a class="headerlink" href="#robot.api.logger--log-levels" title="Permanent link">&para;</a></h3>
 <p>It is possible to log messages using levels <code>TRACE</code>, <code>DEBUG</code>, <code>INFO</code>,
-<code>WARN</code> and <code>ERROR</code> either using the :func:<code>write</code> function or, more
-commonly, with the log level specific :func:<code>trace</code>, :func:<code>debug</code>,
-:func:<code>info</code>, :func:<code>warn</code>, :func:<code>error</code> functions.</p>
+<code>WARN</code> and <code>ERROR</code> either using the <a class="autorefs autorefs-internal" title="            write" href="#robot.api.logger.write">write</a> function or, more
+commonly, with the log level specific <a class="autorefs autorefs-internal" title="            trace" href="#robot.api.logger.trace">trace</a>, <a class="autorefs autorefs-internal" title="            debug" href="#robot.api.logger.debug">debug</a>,
+<a class="autorefs autorefs-internal" title="            info" href="#robot.api.logger.info">info</a>, <a class="autorefs autorefs-internal" title="            warn" href="#robot.api.logger.warn">warn</a>, <a class="autorefs autorefs-internal" title="            error" href="#robot.api.logger.error">error</a> functions.</p>
 <p>The trace and debug messages are not logged by default, but that can be
 changed with the <code>--loglevel</code> command line option. Warnings and errors are
 automatically written also to the console and to the <em>Test Execution Errors</em>
 section in the log file.</p>
 <p>If libraries accept arbitrary log levels and use type hints, they can use
-the :attr:<code>LogLevel</code> type alias as shown in the example_ below. It is new
-in Robot Framework 7.4, but :attr:<code>LOGLEVEL</code> with same content exists since
-Robot Framework 7.0 and will be available at least until in Robot Framework 9.0.</p>
+the <a class="autorefs autorefs-internal" title="            LogLevel
+
+
+  
+      module-attribute
+  " href="#robot.api.logger.LogLevel">LogLevel</a> type alias as shown in the <a class="autorefs autorefs-internal" title="Example" href="#robot.api.logger--example">example</a> below. It is new
+in Robot Framework 7.4, but <a class="autorefs autorefs-internal" title="            LOGLEVEL
+
+
+  
+      module-attribute
+  " href="#robot.api.logger.LOGLEVEL">LOGLEVEL</a> with the same content exists since
+Robot Framework 7.0 and will be available at least until Robot Framework 9.0.</p>
 <h3 id="robot.api.logger--logging-html">Logging HTML<a class="headerlink" href="#robot.api.logger--logging-html" title="Permanent link">&para;</a></h3>
 <p>All methods that are used for writing messages to the log file have an
 optional <code>html</code> argument. If a message to be logged is supposed to be
 shown as HTML, this argument should be set to <code>True</code>. Alternatively,
-:func:<code>write</code> accepts a pseudo log level <code>HTML</code>.</p>
+<a class="autorefs autorefs-internal" title="            write" href="#robot.api.logger.write">write</a> accepts a pseudo log level <code>HTML</code>.</p>
 <h3 id="robot.api.logger--logging-to-console">Logging to console<a class="headerlink" href="#robot.api.logger--logging-to-console" title="Permanent link">&para;</a></h3>
 <p>Normal messages are written only to the log file, not to the console.
 There are, however, various ways to log to the console if needed:</p>
 <ul>
 <li>Messages with <code>WARN</code> and <code>ERROR</code> levels are shown on the console automatically.</li>
-<li>The :func:<code>console</code> function logs only to the console.</li>
-<li>The :func:<code>info</code> function supports logging both to the log file and to
+<li>The <a class="autorefs autorefs-internal" title="            console" href="#robot.api.logger.console">console</a> function logs only to the console.</li>
+<li>The <a class="autorefs autorefs-internal" title="            info" href="#robot.api.logger.info">info</a> function supports logging both to the log file and to
   the console by using the <code>also_console</code> argument.</li>
-<li>The :func:<code>write</code> function supports a pseudo log level <code>CONSOLE</code> that
-  can be used for logging both the log file and to the console.</li>
+<li>The <a class="autorefs autorefs-internal" title="            write" href="#robot.api.logger.write">write</a> function supports a pseudo log level <code>CONSOLE</code> that
+  can be used for logging both to the log file and to the console.</li>
 </ul>
 <h3 id="robot.api.logger--example">Example<a class="headerlink" href="#robot.api.logger--example" title="Permanent link">&para;</a></h3>
-<p>::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">my_keyword</span><span class="p">(</span><span class="n">arg</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Got argument </span><span class="si">{</span><span class="n">arg</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"&lt;b&gt;Robot Framework&lt;/b&gt; rocks!"</span><span class="p">,</span> <span class="n">html</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">another_keyword</span><span class="p">(</span><span class="n">arg</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">log_level</span><span class="p">:</span> <span class="n">logger</span><span class="o">.</span><span class="n">LogLevel</span> <span class="o">=</span> <span class="s2">"INFO"</span><span class="p">):</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Got argument </span><span class="si">{</span><span class="n">arg</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span> <span class="n">log_level</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger--example-2-1"> 1</a></span>
+<span class="normal"><a href="#robot.api.logger--example-2-2"> 2</a></span>
+<span class="normal"><a href="#robot.api.logger--example-2-3"> 3</a></span>
+<span class="normal"><a href="#robot.api.logger--example-2-4"> 4</a></span>
+<span class="normal"><a href="#robot.api.logger--example-2-5"> 5</a></span>
+<span class="normal"><a href="#robot.api.logger--example-2-6"> 6</a></span>
+<span class="normal"><a href="#robot.api.logger--example-2-7"> 7</a></span>
+<span class="normal"><a href="#robot.api.logger--example-2-8"> 8</a></span>
+<span class="normal"><a href="#robot.api.logger--example-2-9"> 9</a></span>
+<span class="normal"><a href="#robot.api.logger--example-2-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger--line-2-1"><a id="robot.api.logger--example-2-1" name="robot.api.logger--example-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
+</span><span id="robot.api.logger--line-2-2"><a id="robot.api.logger--example-2-2" name="robot.api.logger--example-2-2"></a>
+</span><span id="robot.api.logger--line-2-3"><a id="robot.api.logger--example-2-3" name="robot.api.logger--example-2-3"></a>
+</span><span id="robot.api.logger--line-2-4"><a id="robot.api.logger--example-2-4" name="robot.api.logger--example-2-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">my_keyword</span><span class="p">(</span><span class="n">arg</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+</span><span id="robot.api.logger--line-2-5"><a id="robot.api.logger--example-2-5" name="robot.api.logger--example-2-5"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Got argument </span><span class="si">{</span><span class="n">arg</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+</span><span id="robot.api.logger--line-2-6"><a id="robot.api.logger--example-2-6" name="robot.api.logger--example-2-6"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"&lt;b&gt;Robot Framework&lt;/b&gt; rocks!"</span><span class="p">,</span> <span class="n">html</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="robot.api.logger--line-2-7"><a id="robot.api.logger--example-2-7" name="robot.api.logger--example-2-7"></a>
+</span><span id="robot.api.logger--line-2-8"><a id="robot.api.logger--example-2-8" name="robot.api.logger--example-2-8"></a>
+</span><span id="robot.api.logger--line-2-9"><a id="robot.api.logger--example-2-9" name="robot.api.logger--example-2-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">another_keyword</span><span class="p">(</span><span class="n">arg</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">log_level</span><span class="p">:</span> <span class="n">logger</span><span class="o">.</span><span class="n">LogLevel</span> <span class="o">=</span> <span class="s2">"INFO"</span><span class="p">):</span>
+</span><span id="robot.api.logger--line-2-10"><a id="robot.api.logger--example-2-10" name="robot.api.logger--example-2-10"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Got argument </span><span class="si">{</span><span class="n">arg</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span> <span class="n">log_level</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
 
 
 
@@ -10816,6 +10881,85 @@ There are, however, various ways to log to the console if needed:</p>
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="robot.api.logger.LogLevel" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">LogLevel</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#robot.api.logger.LogLevel" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">LogLevel</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Literal" href="https://docs.python.org/3/library/typing.html#typing.Literal">Literal</a></span><span class="p">[</span>
+</span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="s2">"TRACE"</span><span class="p">,</span>
+</span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="s2">"DEBUG"</span><span class="p">,</span>
+</span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a>    <span class="s2">"INFO"</span><span class="p">,</span>
+</span><span id="line-0-5"><a id="example-0-5" name="example-0-5" href="#example-0-5"></a>    <span class="s2">"CONSOLE"</span><span class="p">,</span>
+</span><span id="line-0-6"><a id="example-0-6" name="example-0-6" href="#example-0-6"></a>    <span class="s2">"HTML"</span><span class="p">,</span>
+</span><span id="line-0-7"><a id="example-0-7" name="example-0-7" href="#example-0-7"></a>    <span class="s2">"WARN"</span><span class="p">,</span>
+</span><span id="line-0-8"><a id="example-0-8" name="example-0-8" href="#example-0-8"></a>    <span class="s2">"ERROR"</span><span class="p">,</span>
+</span><span id="line-0-9"><a id="example-0-9" name="example-0-9" href="#example-0-9"></a><span class="p">]</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="robot.api.logger.LOGLEVEL" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">LOGLEVEL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#robot.api.logger.LOGLEVEL" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">LOGLEVEL</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="            LogLevel
+
+
+  
+      module-attribute
+   (robot.api.logger.LogLevel)" href="#robot.api.logger.LogLevel">LogLevel</a></span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+
+
 <div class="doc doc-object doc-function">
 
 
@@ -10826,7 +10970,12 @@ There are, however, various ways to log to the console if needed:</p>
 <a href="#robot.api.logger.write" class="headerlink" title="Permanent link">&para;</a></h2>
 <div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">write</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">msg</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></span><span class="p">,</span>
-</span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="n">level</span><span class="p">:</span> <span class="n"><span title="robot.api.logger.LogLevel">LogLevel</span></span> <span class="o">=</span> <span class="s2">"INFO"</span><span class="p">,</span>
+</span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="n">level</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            LogLevel
+
+
+  
+      module-attribute
+   (robot.api.logger.LogLevel)" href="#robot.api.logger.LogLevel">LogLevel</a></span> <span class="o">=</span> <span class="s2">"INFO"</span><span class="p">,</span>
 </span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a>    <span class="n">html</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 </span><span id="line-0-5"><a id="example-0-5" name="example-0-5" href="#example-0-5"></a>    <span class="n">console</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 </span><span id="line-0-6"><a id="example-0-6" name="example-0-6" href="#example-0-6"></a><span class="p">)</span>
@@ -10835,14 +10984,94 @@ There are, however, various ways to log to the console if needed:</p>
     <div class="doc doc-contents ">
 
         <p>Writes the message to the log file using the specified level.</p>
-<p>:param msg: The message to be logged. Converted to string automatically.
-:param level: Either the actual log level to use or a pseudo log level
-    <code>HTML</code> or <code>CONSOLE</code>.
-:param html: When set to <code>True</code>, the message is considered to be HTML.
-:param console:  Controls writing the message to the console in addition
-    to the log file. If <code>None</code> (default), messages with the <code>ERROR</code> and
-    <code>WARN</code> level are written to the console and others are not.</p>
-<p>Valid log levels are <code>TRACE</code>, <code>DEBUG</code>, <code>INFO</code> (default), <code>WARN</code>,
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>msg</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The message to be logged. Converted to string automatically.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>level</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            LogLevel
+
+
+  
+      module-attribute
+   (robot.api.logger.LogLevel)" href="#robot.api.logger.LogLevel">LogLevel</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Either the actual log level to use or a pseudo log level
+<code>HTML</code> or <code>CONSOLE</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;INFO&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>html</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When set to <code>True</code>, the message is considered to be HTML.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>console</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Controls writing the message to the console in addition
+to the log file. If <code>None</code> (default), messages with the <code>ERROR</code> and
+<code>WARN</code> level are written to the console and others are not.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>Valid log levels are <code>TRACE</code>, <code>DEBUG</code>, <code>INFO</code> (default), <code>WARN</code>,
 and <code>ERROR</code>. In addition to that, there are pseudo log levels <code>HTML</code>
 and <code>CONSOLE</code> for logging messages as HTML and for logging messages
 both to the log file and to the console, respectively. With both of these
@@ -10896,7 +11125,8 @@ the <code>console</code> argument is new in Robot Framework 7.4.</p>
 <span class="normal"><a href="#robot.api.logger.write--source--example-0-140">140</a></span>
 <span class="normal"><a href="#robot.api.logger.write--source--example-0-141">141</a></span>
 <span class="normal"><a href="#robot.api.logger.write--source--example-0-142">142</a></span>
-<span class="normal"><a href="#robot.api.logger.write--source--example-0-143">143</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.write--source--line-0-102"><a id="robot.api.logger.write--source--example-0-102" name="robot.api.logger.write--source--example-0-102"></a><span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span>
+<span class="normal"><a href="#robot.api.logger.write--source--example-0-143">143</a></span>
+<span class="normal"><a href="#robot.api.logger.write--source--example-0-144">144</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.write--source--line-0-102"><a id="robot.api.logger.write--source--example-0-102" name="robot.api.logger.write--source--example-0-102"></a><span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span>
 </span><span id="robot.api.logger.write--source--line-0-103"><a id="robot.api.logger.write--source--example-0-103" name="robot.api.logger.write--source--example-0-103"></a>    <span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
 </span><span id="robot.api.logger.write--source--line-0-104"><a id="robot.api.logger.write--source--example-0-104" name="robot.api.logger.write--source--example-0-104"></a>    <span class="n">level</span><span class="p">:</span> <span class="n">LogLevel</span> <span class="o">=</span> <span class="s2">"INFO"</span><span class="p">,</span>
 </span><span id="robot.api.logger.write--source--line-0-105"><a id="robot.api.logger.write--source--example-0-105" name="robot.api.logger.write--source--example-0-105"></a>    <span class="n">html</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -10904,40 +11134,41 @@ the <code>console</code> argument is new in Robot Framework 7.4.</p>
 </span><span id="robot.api.logger.write--source--line-0-107"><a id="robot.api.logger.write--source--example-0-107" name="robot.api.logger.write--source--example-0-107"></a><span class="p">):</span>
 </span><span id="robot.api.logger.write--source--line-0-108"><a id="robot.api.logger.write--source--example-0-108" name="robot.api.logger.write--source--example-0-108"></a><span class="w">    </span><span class="sd">"""Writes the message to the log file using the specified level.</span>
 </span><span id="robot.api.logger.write--source--line-0-109"><a id="robot.api.logger.write--source--example-0-109" name="robot.api.logger.write--source--example-0-109"></a>
-</span><span id="robot.api.logger.write--source--line-0-110"><a id="robot.api.logger.write--source--example-0-110" name="robot.api.logger.write--source--example-0-110"></a><span class="sd">    :param msg: The message to be logged. Converted to string automatically.</span>
-</span><span id="robot.api.logger.write--source--line-0-111"><a id="robot.api.logger.write--source--example-0-111" name="robot.api.logger.write--source--example-0-111"></a><span class="sd">    :param level: Either the actual log level to use or a pseudo log level</span>
-</span><span id="robot.api.logger.write--source--line-0-112"><a id="robot.api.logger.write--source--example-0-112" name="robot.api.logger.write--source--example-0-112"></a><span class="sd">        ``HTML`` or ``CONSOLE``.</span>
-</span><span id="robot.api.logger.write--source--line-0-113"><a id="robot.api.logger.write--source--example-0-113" name="robot.api.logger.write--source--example-0-113"></a><span class="sd">    :param html: When set to ``True``, the message is considered to be HTML.</span>
-</span><span id="robot.api.logger.write--source--line-0-114"><a id="robot.api.logger.write--source--example-0-114" name="robot.api.logger.write--source--example-0-114"></a><span class="sd">    :param console:  Controls writing the message to the console in addition</span>
-</span><span id="robot.api.logger.write--source--line-0-115"><a id="robot.api.logger.write--source--example-0-115" name="robot.api.logger.write--source--example-0-115"></a><span class="sd">        to the log file. If ``None`` (default), messages with the ``ERROR`` and</span>
-</span><span id="robot.api.logger.write--source--line-0-116"><a id="robot.api.logger.write--source--example-0-116" name="robot.api.logger.write--source--example-0-116"></a><span class="sd">        ``WARN`` level are written to the console and others are not.</span>
-</span><span id="robot.api.logger.write--source--line-0-117"><a id="robot.api.logger.write--source--example-0-117" name="robot.api.logger.write--source--example-0-117"></a>
-</span><span id="robot.api.logger.write--source--line-0-118"><a id="robot.api.logger.write--source--example-0-118" name="robot.api.logger.write--source--example-0-118"></a><span class="sd">    Valid log levels are ``TRACE``, ``DEBUG``, ``INFO`` (default), ``WARN``,</span>
-</span><span id="robot.api.logger.write--source--line-0-119"><a id="robot.api.logger.write--source--example-0-119" name="robot.api.logger.write--source--example-0-119"></a><span class="sd">    and ``ERROR``. In addition to that, there are pseudo log levels ``HTML``</span>
-</span><span id="robot.api.logger.write--source--line-0-120"><a id="robot.api.logger.write--source--example-0-120" name="robot.api.logger.write--source--example-0-120"></a><span class="sd">    and ``CONSOLE`` for logging messages as HTML and for logging messages</span>
-</span><span id="robot.api.logger.write--source--line-0-121"><a id="robot.api.logger.write--source--example-0-121" name="robot.api.logger.write--source--example-0-121"></a><span class="sd">    both to the log file and to the console, respectively. With both of these</span>
-</span><span id="robot.api.logger.write--source--line-0-122"><a id="robot.api.logger.write--source--example-0-122" name="robot.api.logger.write--source--example-0-122"></a><span class="sd">    pseudo levels the level in the log file will be ``INFO``.</span>
-</span><span id="robot.api.logger.write--source--line-0-123"><a id="robot.api.logger.write--source--example-0-123" name="robot.api.logger.write--source--example-0-123"></a>
-</span><span id="robot.api.logger.write--source--line-0-124"><a id="robot.api.logger.write--source--example-0-124" name="robot.api.logger.write--source--example-0-124"></a><span class="sd">    Instead of using this method, it is generally better to use the level</span>
-</span><span id="robot.api.logger.write--source--line-0-125"><a id="robot.api.logger.write--source--example-0-125" name="robot.api.logger.write--source--example-0-125"></a><span class="sd">    specific methods such as ``info`` and ``debug``.</span>
-</span><span id="robot.api.logger.write--source--line-0-126"><a id="robot.api.logger.write--source--example-0-126" name="robot.api.logger.write--source--example-0-126"></a>
-</span><span id="robot.api.logger.write--source--line-0-127"><a id="robot.api.logger.write--source--example-0-127" name="robot.api.logger.write--source--example-0-127"></a><span class="sd">    The ``CONSOLE`` pseudo level is new in Robot Framework 6.1 and</span>
-</span><span id="robot.api.logger.write--source--line-0-128"><a id="robot.api.logger.write--source--example-0-128" name="robot.api.logger.write--source--example-0-128"></a><span class="sd">    the ``console`` argument is new in Robot Framework 7.4.</span>
-</span><span id="robot.api.logger.write--source--line-0-129"><a id="robot.api.logger.write--source--example-0-129" name="robot.api.logger.write--source--example-0-129"></a><span class="sd">    """</span>
-</span><span id="robot.api.logger.write--source--line-0-130"><a id="robot.api.logger.write--source--example-0-130" name="robot.api.logger.write--source--example-0-130"></a>    <span class="k">if</span> <span class="n">EXECUTION_CONTEXTS</span><span class="o">.</span><span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="robot.api.logger.write--source--line-0-131"><a id="robot.api.logger.write--source--example-0-131" name="robot.api.logger.write--source--example-0-131"></a>        <span class="n">librarylogger</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">html</span><span class="p">,</span> <span class="n">console</span><span class="p">)</span>
-</span><span id="robot.api.logger.write--source--line-0-132"><a id="robot.api.logger.write--source--example-0-132" name="robot.api.logger.write--source--example-0-132"></a>    <span class="k">else</span><span class="p">:</span>
-</span><span id="robot.api.logger.write--source--line-0-133"><a id="robot.api.logger.write--source--example-0-133" name="robot.api.logger.write--source--example-0-133"></a>        <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"RobotFramework"</span><span class="p">)</span>
-</span><span id="robot.api.logger.write--source--line-0-134"><a id="robot.api.logger.write--source--example-0-134" name="robot.api.logger.write--source--example-0-134"></a>        <span class="n">level_int</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="robot.api.logger.write--source--line-0-135"><a id="robot.api.logger.write--source--example-0-135" name="robot.api.logger.write--source--example-0-135"></a>            <span class="s2">"TRACE"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span>
-</span><span id="robot.api.logger.write--source--line-0-136"><a id="robot.api.logger.write--source--example-0-136" name="robot.api.logger.write--source--example-0-136"></a>            <span class="s2">"DEBUG"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">,</span>
-</span><span id="robot.api.logger.write--source--line-0-137"><a id="robot.api.logger.write--source--example-0-137" name="robot.api.logger.write--source--example-0-137"></a>            <span class="s2">"INFO"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
-</span><span id="robot.api.logger.write--source--line-0-138"><a id="robot.api.logger.write--source--example-0-138" name="robot.api.logger.write--source--example-0-138"></a>            <span class="s2">"CONSOLE"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
-</span><span id="robot.api.logger.write--source--line-0-139"><a id="robot.api.logger.write--source--example-0-139" name="robot.api.logger.write--source--example-0-139"></a>            <span class="s2">"HTML"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
-</span><span id="robot.api.logger.write--source--line-0-140"><a id="robot.api.logger.write--source--example-0-140" name="robot.api.logger.write--source--example-0-140"></a>            <span class="s2">"WARN"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
-</span><span id="robot.api.logger.write--source--line-0-141"><a id="robot.api.logger.write--source--example-0-141" name="robot.api.logger.write--source--example-0-141"></a>            <span class="s2">"ERROR"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">ERROR</span><span class="p">,</span>
-</span><span id="robot.api.logger.write--source--line-0-142"><a id="robot.api.logger.write--source--example-0-142" name="robot.api.logger.write--source--example-0-142"></a>        <span class="p">}[</span><span class="n">level</span><span class="p">]</span>
-</span><span id="robot.api.logger.write--source--line-0-143"><a id="robot.api.logger.write--source--example-0-143" name="robot.api.logger.write--source--example-0-143"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">level_int</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
+</span><span id="robot.api.logger.write--source--line-0-110"><a id="robot.api.logger.write--source--example-0-110" name="robot.api.logger.write--source--example-0-110"></a><span class="sd">    Args:</span>
+</span><span id="robot.api.logger.write--source--line-0-111"><a id="robot.api.logger.write--source--example-0-111" name="robot.api.logger.write--source--example-0-111"></a><span class="sd">        msg: The message to be logged. Converted to string automatically.</span>
+</span><span id="robot.api.logger.write--source--line-0-112"><a id="robot.api.logger.write--source--example-0-112" name="robot.api.logger.write--source--example-0-112"></a><span class="sd">        level: Either the actual log level to use or a pseudo log level</span>
+</span><span id="robot.api.logger.write--source--line-0-113"><a id="robot.api.logger.write--source--example-0-113" name="robot.api.logger.write--source--example-0-113"></a><span class="sd">            `HTML` or `CONSOLE`.</span>
+</span><span id="robot.api.logger.write--source--line-0-114"><a id="robot.api.logger.write--source--example-0-114" name="robot.api.logger.write--source--example-0-114"></a><span class="sd">        html: When set to `True`, the message is considered to be HTML.</span>
+</span><span id="robot.api.logger.write--source--line-0-115"><a id="robot.api.logger.write--source--example-0-115" name="robot.api.logger.write--source--example-0-115"></a><span class="sd">        console:  Controls writing the message to the console in addition</span>
+</span><span id="robot.api.logger.write--source--line-0-116"><a id="robot.api.logger.write--source--example-0-116" name="robot.api.logger.write--source--example-0-116"></a><span class="sd">            to the log file. If `None` (default), messages with the `ERROR` and</span>
+</span><span id="robot.api.logger.write--source--line-0-117"><a id="robot.api.logger.write--source--example-0-117" name="robot.api.logger.write--source--example-0-117"></a><span class="sd">            `WARN` level are written to the console and others are not.</span>
+</span><span id="robot.api.logger.write--source--line-0-118"><a id="robot.api.logger.write--source--example-0-118" name="robot.api.logger.write--source--example-0-118"></a>
+</span><span id="robot.api.logger.write--source--line-0-119"><a id="robot.api.logger.write--source--example-0-119" name="robot.api.logger.write--source--example-0-119"></a><span class="sd">    Valid log levels are `TRACE`, `DEBUG`, `INFO` (default), `WARN`,</span>
+</span><span id="robot.api.logger.write--source--line-0-120"><a id="robot.api.logger.write--source--example-0-120" name="robot.api.logger.write--source--example-0-120"></a><span class="sd">    and `ERROR`. In addition to that, there are pseudo log levels `HTML`</span>
+</span><span id="robot.api.logger.write--source--line-0-121"><a id="robot.api.logger.write--source--example-0-121" name="robot.api.logger.write--source--example-0-121"></a><span class="sd">    and `CONSOLE` for logging messages as HTML and for logging messages</span>
+</span><span id="robot.api.logger.write--source--line-0-122"><a id="robot.api.logger.write--source--example-0-122" name="robot.api.logger.write--source--example-0-122"></a><span class="sd">    both to the log file and to the console, respectively. With both of these</span>
+</span><span id="robot.api.logger.write--source--line-0-123"><a id="robot.api.logger.write--source--example-0-123" name="robot.api.logger.write--source--example-0-123"></a><span class="sd">    pseudo levels the level in the log file will be `INFO`.</span>
+</span><span id="robot.api.logger.write--source--line-0-124"><a id="robot.api.logger.write--source--example-0-124" name="robot.api.logger.write--source--example-0-124"></a>
+</span><span id="robot.api.logger.write--source--line-0-125"><a id="robot.api.logger.write--source--example-0-125" name="robot.api.logger.write--source--example-0-125"></a><span class="sd">    Instead of using this method, it is generally better to use the level</span>
+</span><span id="robot.api.logger.write--source--line-0-126"><a id="robot.api.logger.write--source--example-0-126" name="robot.api.logger.write--source--example-0-126"></a><span class="sd">    specific methods such as `info` and `debug`.</span>
+</span><span id="robot.api.logger.write--source--line-0-127"><a id="robot.api.logger.write--source--example-0-127" name="robot.api.logger.write--source--example-0-127"></a>
+</span><span id="robot.api.logger.write--source--line-0-128"><a id="robot.api.logger.write--source--example-0-128" name="robot.api.logger.write--source--example-0-128"></a><span class="sd">    The `CONSOLE` pseudo level is new in Robot Framework 6.1 and</span>
+</span><span id="robot.api.logger.write--source--line-0-129"><a id="robot.api.logger.write--source--example-0-129" name="robot.api.logger.write--source--example-0-129"></a><span class="sd">    the `console` argument is new in Robot Framework 7.4.</span>
+</span><span id="robot.api.logger.write--source--line-0-130"><a id="robot.api.logger.write--source--example-0-130" name="robot.api.logger.write--source--example-0-130"></a><span class="sd">    """</span>
+</span><span id="robot.api.logger.write--source--line-0-131"><a id="robot.api.logger.write--source--example-0-131" name="robot.api.logger.write--source--example-0-131"></a>    <span class="k">if</span> <span class="n">EXECUTION_CONTEXTS</span><span class="o">.</span><span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="robot.api.logger.write--source--line-0-132"><a id="robot.api.logger.write--source--example-0-132" name="robot.api.logger.write--source--example-0-132"></a>        <span class="n">librarylogger</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">html</span><span class="p">,</span> <span class="n">console</span><span class="p">)</span>
+</span><span id="robot.api.logger.write--source--line-0-133"><a id="robot.api.logger.write--source--example-0-133" name="robot.api.logger.write--source--example-0-133"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="robot.api.logger.write--source--line-0-134"><a id="robot.api.logger.write--source--example-0-134" name="robot.api.logger.write--source--example-0-134"></a>        <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"RobotFramework"</span><span class="p">)</span>
+</span><span id="robot.api.logger.write--source--line-0-135"><a id="robot.api.logger.write--source--example-0-135" name="robot.api.logger.write--source--example-0-135"></a>        <span class="n">level_int</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="robot.api.logger.write--source--line-0-136"><a id="robot.api.logger.write--source--example-0-136" name="robot.api.logger.write--source--example-0-136"></a>            <span class="s2">"TRACE"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span>
+</span><span id="robot.api.logger.write--source--line-0-137"><a id="robot.api.logger.write--source--example-0-137" name="robot.api.logger.write--source--example-0-137"></a>            <span class="s2">"DEBUG"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">,</span>
+</span><span id="robot.api.logger.write--source--line-0-138"><a id="robot.api.logger.write--source--example-0-138" name="robot.api.logger.write--source--example-0-138"></a>            <span class="s2">"INFO"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
+</span><span id="robot.api.logger.write--source--line-0-139"><a id="robot.api.logger.write--source--example-0-139" name="robot.api.logger.write--source--example-0-139"></a>            <span class="s2">"CONSOLE"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
+</span><span id="robot.api.logger.write--source--line-0-140"><a id="robot.api.logger.write--source--example-0-140" name="robot.api.logger.write--source--example-0-140"></a>            <span class="s2">"HTML"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
+</span><span id="robot.api.logger.write--source--line-0-141"><a id="robot.api.logger.write--source--example-0-141" name="robot.api.logger.write--source--example-0-141"></a>            <span class="s2">"WARN"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+</span><span id="robot.api.logger.write--source--line-0-142"><a id="robot.api.logger.write--source--example-0-142" name="robot.api.logger.write--source--example-0-142"></a>            <span class="s2">"ERROR"</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">ERROR</span><span class="p">,</span>
+</span><span id="robot.api.logger.write--source--line-0-143"><a id="robot.api.logger.write--source--example-0-143" name="robot.api.logger.write--source--example-0-143"></a>        <span class="p">}[</span><span class="n">level</span><span class="p">]</span>
+</span><span id="robot.api.logger.write--source--line-0-144"><a id="robot.api.logger.write--source--example-0-144" name="robot.api.logger.write--source--example-0-144"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">level_int</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -10963,25 +11194,72 @@ the <code>console</code> argument is new in Robot Framework 7.4.</p>
     <div class="doc doc-contents ">
 
         <p>Writes the message to the log file using the <code>TRACE</code> level.</p>
-<p>:param msg: The message to be logged. Converted to string automatically.
-:param html: When set to <code>True</code>, the message is considered to be HTML.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>msg</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The message to be logged. Converted to string automatically.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>html</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When set to <code>True</code>, the message is considered to be HTML.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/api/logger.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.trace--source--example-0-146">146</a></span>
-<span class="normal"><a href="#robot.api.logger.trace--source--example-0-147">147</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.trace--source--example-0-147">147</a></span>
 <span class="normal"><a href="#robot.api.logger.trace--source--example-0-148">148</a></span>
 <span class="normal"><a href="#robot.api.logger.trace--source--example-0-149">149</a></span>
 <span class="normal"><a href="#robot.api.logger.trace--source--example-0-150">150</a></span>
 <span class="normal"><a href="#robot.api.logger.trace--source--example-0-151">151</a></span>
-<span class="normal"><a href="#robot.api.logger.trace--source--example-0-152">152</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.trace--source--line-0-146"><a id="robot.api.logger.trace--source--example-0-146" name="robot.api.logger.trace--source--example-0-146"></a><span class="k">def</span><span class="w"> </span><span class="nf">trace</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">html</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
-</span><span id="robot.api.logger.trace--source--line-0-147"><a id="robot.api.logger.trace--source--example-0-147" name="robot.api.logger.trace--source--example-0-147"></a><span class="w">    </span><span class="sd">"""Writes the message to the log file using the ``TRACE`` level.</span>
-</span><span id="robot.api.logger.trace--source--line-0-148"><a id="robot.api.logger.trace--source--example-0-148" name="robot.api.logger.trace--source--example-0-148"></a>
-</span><span id="robot.api.logger.trace--source--line-0-149"><a id="robot.api.logger.trace--source--example-0-149" name="robot.api.logger.trace--source--example-0-149"></a><span class="sd">    :param msg: The message to be logged. Converted to string automatically.</span>
-</span><span id="robot.api.logger.trace--source--line-0-150"><a id="robot.api.logger.trace--source--example-0-150" name="robot.api.logger.trace--source--example-0-150"></a><span class="sd">    :param html: When set to ``True``, the message is considered to be HTML.</span>
-</span><span id="robot.api.logger.trace--source--line-0-151"><a id="robot.api.logger.trace--source--example-0-151" name="robot.api.logger.trace--source--example-0-151"></a><span class="sd">    """</span>
-</span><span id="robot.api.logger.trace--source--line-0-152"><a id="robot.api.logger.trace--source--example-0-152" name="robot.api.logger.trace--source--example-0-152"></a>    <span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="s2">"TRACE"</span><span class="p">,</span> <span class="n">html</span><span class="p">)</span>
+<span class="normal"><a href="#robot.api.logger.trace--source--example-0-152">152</a></span>
+<span class="normal"><a href="#robot.api.logger.trace--source--example-0-153">153</a></span>
+<span class="normal"><a href="#robot.api.logger.trace--source--example-0-154">154</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.trace--source--line-0-147"><a id="robot.api.logger.trace--source--example-0-147" name="robot.api.logger.trace--source--example-0-147"></a><span class="k">def</span><span class="w"> </span><span class="nf">trace</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">html</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+</span><span id="robot.api.logger.trace--source--line-0-148"><a id="robot.api.logger.trace--source--example-0-148" name="robot.api.logger.trace--source--example-0-148"></a><span class="w">    </span><span class="sd">"""Writes the message to the log file using the `TRACE` level.</span>
+</span><span id="robot.api.logger.trace--source--line-0-149"><a id="robot.api.logger.trace--source--example-0-149" name="robot.api.logger.trace--source--example-0-149"></a>
+</span><span id="robot.api.logger.trace--source--line-0-150"><a id="robot.api.logger.trace--source--example-0-150" name="robot.api.logger.trace--source--example-0-150"></a><span class="sd">    Args:</span>
+</span><span id="robot.api.logger.trace--source--line-0-151"><a id="robot.api.logger.trace--source--example-0-151" name="robot.api.logger.trace--source--example-0-151"></a><span class="sd">        msg: The message to be logged. Converted to string automatically.</span>
+</span><span id="robot.api.logger.trace--source--line-0-152"><a id="robot.api.logger.trace--source--example-0-152" name="robot.api.logger.trace--source--example-0-152"></a><span class="sd">        html: When set to `True`, the message is considered to be HTML.</span>
+</span><span id="robot.api.logger.trace--source--line-0-153"><a id="robot.api.logger.trace--source--example-0-153" name="robot.api.logger.trace--source--example-0-153"></a><span class="sd">    """</span>
+</span><span id="robot.api.logger.trace--source--line-0-154"><a id="robot.api.logger.trace--source--example-0-154" name="robot.api.logger.trace--source--example-0-154"></a>    <span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="s2">"TRACE"</span><span class="p">,</span> <span class="n">html</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -11007,25 +11285,72 @@ the <code>console</code> argument is new in Robot Framework 7.4.</p>
     <div class="doc doc-contents ">
 
         <p>Writes the message to the log file using the <code>DEBUG</code> level.</p>
-<p>:param msg: The message to be logged. Converted to string automatically.
-:param html: When set to <code>True</code>, the message is considered to be HTML.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>msg</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The message to be logged. Converted to string automatically.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>html</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When set to <code>True</code>, the message is considered to be HTML.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/api/logger.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.debug--source--example-0-155">155</a></span>
-<span class="normal"><a href="#robot.api.logger.debug--source--example-0-156">156</a></span>
-<span class="normal"><a href="#robot.api.logger.debug--source--example-0-157">157</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.debug--source--example-0-157">157</a></span>
 <span class="normal"><a href="#robot.api.logger.debug--source--example-0-158">158</a></span>
 <span class="normal"><a href="#robot.api.logger.debug--source--example-0-159">159</a></span>
 <span class="normal"><a href="#robot.api.logger.debug--source--example-0-160">160</a></span>
-<span class="normal"><a href="#robot.api.logger.debug--source--example-0-161">161</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.debug--source--line-0-155"><a id="robot.api.logger.debug--source--example-0-155" name="robot.api.logger.debug--source--example-0-155"></a><span class="k">def</span><span class="w"> </span><span class="nf">debug</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">html</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
-</span><span id="robot.api.logger.debug--source--line-0-156"><a id="robot.api.logger.debug--source--example-0-156" name="robot.api.logger.debug--source--example-0-156"></a><span class="w">    </span><span class="sd">"""Writes the message to the log file using the ``DEBUG`` level.</span>
-</span><span id="robot.api.logger.debug--source--line-0-157"><a id="robot.api.logger.debug--source--example-0-157" name="robot.api.logger.debug--source--example-0-157"></a>
-</span><span id="robot.api.logger.debug--source--line-0-158"><a id="robot.api.logger.debug--source--example-0-158" name="robot.api.logger.debug--source--example-0-158"></a><span class="sd">    :param msg: The message to be logged. Converted to string automatically.</span>
-</span><span id="robot.api.logger.debug--source--line-0-159"><a id="robot.api.logger.debug--source--example-0-159" name="robot.api.logger.debug--source--example-0-159"></a><span class="sd">    :param html: When set to ``True``, the message is considered to be HTML.</span>
-</span><span id="robot.api.logger.debug--source--line-0-160"><a id="robot.api.logger.debug--source--example-0-160" name="robot.api.logger.debug--source--example-0-160"></a><span class="sd">    """</span>
-</span><span id="robot.api.logger.debug--source--line-0-161"><a id="robot.api.logger.debug--source--example-0-161" name="robot.api.logger.debug--source--example-0-161"></a>    <span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="s2">"DEBUG"</span><span class="p">,</span> <span class="n">html</span><span class="p">)</span>
+<span class="normal"><a href="#robot.api.logger.debug--source--example-0-161">161</a></span>
+<span class="normal"><a href="#robot.api.logger.debug--source--example-0-162">162</a></span>
+<span class="normal"><a href="#robot.api.logger.debug--source--example-0-163">163</a></span>
+<span class="normal"><a href="#robot.api.logger.debug--source--example-0-164">164</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.debug--source--line-0-157"><a id="robot.api.logger.debug--source--example-0-157" name="robot.api.logger.debug--source--example-0-157"></a><span class="k">def</span><span class="w"> </span><span class="nf">debug</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">html</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+</span><span id="robot.api.logger.debug--source--line-0-158"><a id="robot.api.logger.debug--source--example-0-158" name="robot.api.logger.debug--source--example-0-158"></a><span class="w">    </span><span class="sd">"""Writes the message to the log file using the `DEBUG` level.</span>
+</span><span id="robot.api.logger.debug--source--line-0-159"><a id="robot.api.logger.debug--source--example-0-159" name="robot.api.logger.debug--source--example-0-159"></a>
+</span><span id="robot.api.logger.debug--source--line-0-160"><a id="robot.api.logger.debug--source--example-0-160" name="robot.api.logger.debug--source--example-0-160"></a><span class="sd">    Args:</span>
+</span><span id="robot.api.logger.debug--source--line-0-161"><a id="robot.api.logger.debug--source--example-0-161" name="robot.api.logger.debug--source--example-0-161"></a><span class="sd">        msg: The message to be logged. Converted to string automatically.</span>
+</span><span id="robot.api.logger.debug--source--line-0-162"><a id="robot.api.logger.debug--source--example-0-162" name="robot.api.logger.debug--source--example-0-162"></a><span class="sd">        html: When set to `True`, the message is considered to be HTML.</span>
+</span><span id="robot.api.logger.debug--source--line-0-163"><a id="robot.api.logger.debug--source--example-0-163" name="robot.api.logger.debug--source--example-0-163"></a><span class="sd">    """</span>
+</span><span id="robot.api.logger.debug--source--line-0-164"><a id="robot.api.logger.debug--source--example-0-164" name="robot.api.logger.debug--source--example-0-164"></a>    <span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="s2">"DEBUG"</span><span class="p">,</span> <span class="n">html</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -11056,22 +11381,94 @@ the <code>console</code> argument is new in Robot Framework 7.4.</p>
     <div class="doc doc-contents ">
 
         <p>Writes the message to the log file using the <code>INFO</code> level.</p>
-<p>:param msg: The message to be logged. Converted to string automatically.
-:param html: When set to <code>True</code>, the message is considered to be HTML.
-:param also_console: Deprecated alias for <code>console</code>.
-:param console: When <code>True</code>, the message is logged to the console in
-    addition to the log file.</p>
-<p>The <code>console</code> argument was introduced in Robot Framework 7.4 as
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>msg</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The message to be logged. Converted to string automatically.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>html</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When set to <code>True</code>, the message is considered to be HTML.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>also_console</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Deprecated alias for <code>console</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>console</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>True</code>, the message is logged to the console in
+addition to the log file.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>The <code>console</code> argument was introduced in Robot Framework 7.4 as
 a replacement for the older <code>also_console</code> argument. Both are supported
 for now, but <code>also_console</code> will be deprecated and removed in the future.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/api/logger.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.info--source--example-0-164">164</a></span>
-<span class="normal"><a href="#robot.api.logger.info--source--example-0-165">165</a></span>
-<span class="normal"><a href="#robot.api.logger.info--source--example-0-166">166</a></span>
-<span class="normal"><a href="#robot.api.logger.info--source--example-0-167">167</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.info--source--example-0-167">167</a></span>
 <span class="normal"><a href="#robot.api.logger.info--source--example-0-168">168</a></span>
 <span class="normal"><a href="#robot.api.logger.info--source--example-0-169">169</a></span>
 <span class="normal"><a href="#robot.api.logger.info--source--example-0-170">170</a></span>
@@ -11086,25 +11483,30 @@ for now, but <code>also_console</code> will be deprecated and removed in the fut
 <span class="normal"><a href="#robot.api.logger.info--source--example-0-179">179</a></span>
 <span class="normal"><a href="#robot.api.logger.info--source--example-0-180">180</a></span>
 <span class="normal"><a href="#robot.api.logger.info--source--example-0-181">181</a></span>
-<span class="normal"><a href="#robot.api.logger.info--source--example-0-182">182</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.info--source--line-0-164"><a id="robot.api.logger.info--source--example-0-164" name="robot.api.logger.info--source--example-0-164"></a><span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span>
-</span><span id="robot.api.logger.info--source--line-0-165"><a id="robot.api.logger.info--source--example-0-165" name="robot.api.logger.info--source--example-0-165"></a>    <span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
-</span><span id="robot.api.logger.info--source--line-0-166"><a id="robot.api.logger.info--source--example-0-166" name="robot.api.logger.info--source--example-0-166"></a>    <span class="n">html</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="robot.api.logger.info--source--line-0-167"><a id="robot.api.logger.info--source--example-0-167" name="robot.api.logger.info--source--example-0-167"></a>    <span class="n">also_console</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="robot.api.logger.info--source--line-0-168"><a id="robot.api.logger.info--source--example-0-168" name="robot.api.logger.info--source--example-0-168"></a>    <span class="n">console</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="robot.api.logger.info--source--line-0-169"><a id="robot.api.logger.info--source--example-0-169" name="robot.api.logger.info--source--example-0-169"></a><span class="p">):</span>
-</span><span id="robot.api.logger.info--source--line-0-170"><a id="robot.api.logger.info--source--example-0-170" name="robot.api.logger.info--source--example-0-170"></a><span class="w">    </span><span class="sd">"""Writes the message to the log file using the ``INFO`` level.</span>
-</span><span id="robot.api.logger.info--source--line-0-171"><a id="robot.api.logger.info--source--example-0-171" name="robot.api.logger.info--source--example-0-171"></a>
-</span><span id="robot.api.logger.info--source--line-0-172"><a id="robot.api.logger.info--source--example-0-172" name="robot.api.logger.info--source--example-0-172"></a><span class="sd">    :param msg: The message to be logged. Converted to string automatically.</span>
-</span><span id="robot.api.logger.info--source--line-0-173"><a id="robot.api.logger.info--source--example-0-173" name="robot.api.logger.info--source--example-0-173"></a><span class="sd">    :param html: When set to ``True``, the message is considered to be HTML.</span>
-</span><span id="robot.api.logger.info--source--line-0-174"><a id="robot.api.logger.info--source--example-0-174" name="robot.api.logger.info--source--example-0-174"></a><span class="sd">    :param also_console: Deprecated alias for ``console``.</span>
-</span><span id="robot.api.logger.info--source--line-0-175"><a id="robot.api.logger.info--source--example-0-175" name="robot.api.logger.info--source--example-0-175"></a><span class="sd">    :param console: When ``True``, the message is logged to the console in</span>
-</span><span id="robot.api.logger.info--source--line-0-176"><a id="robot.api.logger.info--source--example-0-176" name="robot.api.logger.info--source--example-0-176"></a><span class="sd">        addition to the log file.</span>
-</span><span id="robot.api.logger.info--source--line-0-177"><a id="robot.api.logger.info--source--example-0-177" name="robot.api.logger.info--source--example-0-177"></a>
-</span><span id="robot.api.logger.info--source--line-0-178"><a id="robot.api.logger.info--source--example-0-178" name="robot.api.logger.info--source--example-0-178"></a><span class="sd">    The ``console`` argument was introduced in Robot Framework 7.4 as</span>
-</span><span id="robot.api.logger.info--source--line-0-179"><a id="robot.api.logger.info--source--example-0-179" name="robot.api.logger.info--source--example-0-179"></a><span class="sd">    a replacement for the older ``also_console`` argument. Both are supported</span>
-</span><span id="robot.api.logger.info--source--line-0-180"><a id="robot.api.logger.info--source--example-0-180" name="robot.api.logger.info--source--example-0-180"></a><span class="sd">    for now, but ``also_console`` will be deprecated and removed in the future.</span>
-</span><span id="robot.api.logger.info--source--line-0-181"><a id="robot.api.logger.info--source--example-0-181" name="robot.api.logger.info--source--example-0-181"></a><span class="sd">    """</span>
-</span><span id="robot.api.logger.info--source--line-0-182"><a id="robot.api.logger.info--source--example-0-182" name="robot.api.logger.info--source--example-0-182"></a>    <span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="s2">"INFO"</span><span class="p">,</span> <span class="n">html</span><span class="p">,</span> <span class="n">also_console</span> <span class="ow">or</span> <span class="n">console</span><span class="p">)</span>
+<span class="normal"><a href="#robot.api.logger.info--source--example-0-182">182</a></span>
+<span class="normal"><a href="#robot.api.logger.info--source--example-0-183">183</a></span>
+<span class="normal"><a href="#robot.api.logger.info--source--example-0-184">184</a></span>
+<span class="normal"><a href="#robot.api.logger.info--source--example-0-185">185</a></span>
+<span class="normal"><a href="#robot.api.logger.info--source--example-0-186">186</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.info--source--line-0-167"><a id="robot.api.logger.info--source--example-0-167" name="robot.api.logger.info--source--example-0-167"></a><span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span>
+</span><span id="robot.api.logger.info--source--line-0-168"><a id="robot.api.logger.info--source--example-0-168" name="robot.api.logger.info--source--example-0-168"></a>    <span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+</span><span id="robot.api.logger.info--source--line-0-169"><a id="robot.api.logger.info--source--example-0-169" name="robot.api.logger.info--source--example-0-169"></a>    <span class="n">html</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="robot.api.logger.info--source--line-0-170"><a id="robot.api.logger.info--source--example-0-170" name="robot.api.logger.info--source--example-0-170"></a>    <span class="n">also_console</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="robot.api.logger.info--source--line-0-171"><a id="robot.api.logger.info--source--example-0-171" name="robot.api.logger.info--source--example-0-171"></a>    <span class="n">console</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="robot.api.logger.info--source--line-0-172"><a id="robot.api.logger.info--source--example-0-172" name="robot.api.logger.info--source--example-0-172"></a><span class="p">):</span>
+</span><span id="robot.api.logger.info--source--line-0-173"><a id="robot.api.logger.info--source--example-0-173" name="robot.api.logger.info--source--example-0-173"></a><span class="w">    </span><span class="sd">"""Writes the message to the log file using the `INFO` level.</span>
+</span><span id="robot.api.logger.info--source--line-0-174"><a id="robot.api.logger.info--source--example-0-174" name="robot.api.logger.info--source--example-0-174"></a>
+</span><span id="robot.api.logger.info--source--line-0-175"><a id="robot.api.logger.info--source--example-0-175" name="robot.api.logger.info--source--example-0-175"></a><span class="sd">    Args:</span>
+</span><span id="robot.api.logger.info--source--line-0-176"><a id="robot.api.logger.info--source--example-0-176" name="robot.api.logger.info--source--example-0-176"></a><span class="sd">        msg: The message to be logged. Converted to string automatically.</span>
+</span><span id="robot.api.logger.info--source--line-0-177"><a id="robot.api.logger.info--source--example-0-177" name="robot.api.logger.info--source--example-0-177"></a><span class="sd">        html: When set to `True`, the message is considered to be HTML.</span>
+</span><span id="robot.api.logger.info--source--line-0-178"><a id="robot.api.logger.info--source--example-0-178" name="robot.api.logger.info--source--example-0-178"></a><span class="sd">        also_console: Deprecated alias for `console`.</span>
+</span><span id="robot.api.logger.info--source--line-0-179"><a id="robot.api.logger.info--source--example-0-179" name="robot.api.logger.info--source--example-0-179"></a><span class="sd">        console: When `True`, the message is logged to the console in</span>
+</span><span id="robot.api.logger.info--source--line-0-180"><a id="robot.api.logger.info--source--example-0-180" name="robot.api.logger.info--source--example-0-180"></a><span class="sd">            addition to the log file.</span>
+</span><span id="robot.api.logger.info--source--line-0-181"><a id="robot.api.logger.info--source--example-0-181" name="robot.api.logger.info--source--example-0-181"></a>
+</span><span id="robot.api.logger.info--source--line-0-182"><a id="robot.api.logger.info--source--example-0-182" name="robot.api.logger.info--source--example-0-182"></a><span class="sd">    The `console` argument was introduced in Robot Framework 7.4 as</span>
+</span><span id="robot.api.logger.info--source--line-0-183"><a id="robot.api.logger.info--source--example-0-183" name="robot.api.logger.info--source--example-0-183"></a><span class="sd">    a replacement for the older `also_console` argument. Both are supported</span>
+</span><span id="robot.api.logger.info--source--line-0-184"><a id="robot.api.logger.info--source--example-0-184" name="robot.api.logger.info--source--example-0-184"></a><span class="sd">    for now, but `also_console` will be deprecated and removed in the future.</span>
+</span><span id="robot.api.logger.info--source--line-0-185"><a id="robot.api.logger.info--source--example-0-185" name="robot.api.logger.info--source--example-0-185"></a><span class="sd">    """</span>
+</span><span id="robot.api.logger.info--source--line-0-186"><a id="robot.api.logger.info--source--example-0-186" name="robot.api.logger.info--source--example-0-186"></a>    <span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="s2">"INFO"</span><span class="p">,</span> <span class="n">html</span><span class="p">,</span> <span class="n">also_console</span> <span class="ow">or</span> <span class="n">console</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -11130,31 +11532,93 @@ for now, but <code>also_console</code> will be deprecated and removed in the fut
     <div class="doc doc-contents ">
 
         <p>Writes the message to the log file using the <code>WARN</code> level.</p>
-<p>:param msg: The message to be logged. Converted to string automatically.
-:param html: When set to <code>True</code>, the message is considered to be HTML.
-:param console: When <code>False</code>, the message is not logged to the console.
-    New in Robot Framework 7.4.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>msg</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The message to be logged. Converted to string automatically.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>html</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When set to <code>True</code>, the message is considered to be HTML.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>console</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>False</code>, the message is not logged to the console.
+New in Robot Framework 7.4.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/api/logger.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.warn--source--example-0-185">185</a></span>
-<span class="normal"><a href="#robot.api.logger.warn--source--example-0-186">186</a></span>
-<span class="normal"><a href="#robot.api.logger.warn--source--example-0-187">187</a></span>
-<span class="normal"><a href="#robot.api.logger.warn--source--example-0-188">188</a></span>
-<span class="normal"><a href="#robot.api.logger.warn--source--example-0-189">189</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.warn--source--example-0-189">189</a></span>
 <span class="normal"><a href="#robot.api.logger.warn--source--example-0-190">190</a></span>
 <span class="normal"><a href="#robot.api.logger.warn--source--example-0-191">191</a></span>
 <span class="normal"><a href="#robot.api.logger.warn--source--example-0-192">192</a></span>
-<span class="normal"><a href="#robot.api.logger.warn--source--example-0-193">193</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.warn--source--line-0-185"><a id="robot.api.logger.warn--source--example-0-185" name="robot.api.logger.warn--source--example-0-185"></a><span class="k">def</span><span class="w"> </span><span class="nf">warn</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">html</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">console</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
-</span><span id="robot.api.logger.warn--source--line-0-186"><a id="robot.api.logger.warn--source--example-0-186" name="robot.api.logger.warn--source--example-0-186"></a><span class="w">    </span><span class="sd">"""Writes the message to the log file using the ``WARN`` level.</span>
-</span><span id="robot.api.logger.warn--source--line-0-187"><a id="robot.api.logger.warn--source--example-0-187" name="robot.api.logger.warn--source--example-0-187"></a>
-</span><span id="robot.api.logger.warn--source--line-0-188"><a id="robot.api.logger.warn--source--example-0-188" name="robot.api.logger.warn--source--example-0-188"></a><span class="sd">    :param msg: The message to be logged. Converted to string automatically.</span>
-</span><span id="robot.api.logger.warn--source--line-0-189"><a id="robot.api.logger.warn--source--example-0-189" name="robot.api.logger.warn--source--example-0-189"></a><span class="sd">    :param html: When set to ``True``, the message is considered to be HTML.</span>
-</span><span id="robot.api.logger.warn--source--line-0-190"><a id="robot.api.logger.warn--source--example-0-190" name="robot.api.logger.warn--source--example-0-190"></a><span class="sd">    :param console: When ``False``, the message is not logged to the console.</span>
-</span><span id="robot.api.logger.warn--source--line-0-191"><a id="robot.api.logger.warn--source--example-0-191" name="robot.api.logger.warn--source--example-0-191"></a><span class="sd">        New in Robot Framework 7.4.</span>
-</span><span id="robot.api.logger.warn--source--line-0-192"><a id="robot.api.logger.warn--source--example-0-192" name="robot.api.logger.warn--source--example-0-192"></a><span class="sd">    """</span>
-</span><span id="robot.api.logger.warn--source--line-0-193"><a id="robot.api.logger.warn--source--example-0-193" name="robot.api.logger.warn--source--example-0-193"></a>    <span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="s2">"WARN"</span><span class="p">,</span> <span class="n">html</span><span class="p">,</span> <span class="n">console</span><span class="p">)</span>
+<span class="normal"><a href="#robot.api.logger.warn--source--example-0-193">193</a></span>
+<span class="normal"><a href="#robot.api.logger.warn--source--example-0-194">194</a></span>
+<span class="normal"><a href="#robot.api.logger.warn--source--example-0-195">195</a></span>
+<span class="normal"><a href="#robot.api.logger.warn--source--example-0-196">196</a></span>
+<span class="normal"><a href="#robot.api.logger.warn--source--example-0-197">197</a></span>
+<span class="normal"><a href="#robot.api.logger.warn--source--example-0-198">198</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.warn--source--line-0-189"><a id="robot.api.logger.warn--source--example-0-189" name="robot.api.logger.warn--source--example-0-189"></a><span class="k">def</span><span class="w"> </span><span class="nf">warn</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">html</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">console</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+</span><span id="robot.api.logger.warn--source--line-0-190"><a id="robot.api.logger.warn--source--example-0-190" name="robot.api.logger.warn--source--example-0-190"></a><span class="w">    </span><span class="sd">"""Writes the message to the log file using the `WARN` level.</span>
+</span><span id="robot.api.logger.warn--source--line-0-191"><a id="robot.api.logger.warn--source--example-0-191" name="robot.api.logger.warn--source--example-0-191"></a>
+</span><span id="robot.api.logger.warn--source--line-0-192"><a id="robot.api.logger.warn--source--example-0-192" name="robot.api.logger.warn--source--example-0-192"></a><span class="sd">    Args:</span>
+</span><span id="robot.api.logger.warn--source--line-0-193"><a id="robot.api.logger.warn--source--example-0-193" name="robot.api.logger.warn--source--example-0-193"></a><span class="sd">        msg: The message to be logged. Converted to string automatically.</span>
+</span><span id="robot.api.logger.warn--source--line-0-194"><a id="robot.api.logger.warn--source--example-0-194" name="robot.api.logger.warn--source--example-0-194"></a><span class="sd">        html: When set to `True`, the message is considered to be HTML.</span>
+</span><span id="robot.api.logger.warn--source--line-0-195"><a id="robot.api.logger.warn--source--example-0-195" name="robot.api.logger.warn--source--example-0-195"></a><span class="sd">        console: When `False`, the message is not logged to the console.</span>
+</span><span id="robot.api.logger.warn--source--line-0-196"><a id="robot.api.logger.warn--source--example-0-196" name="robot.api.logger.warn--source--example-0-196"></a><span class="sd">            New in Robot Framework 7.4.</span>
+</span><span id="robot.api.logger.warn--source--line-0-197"><a id="robot.api.logger.warn--source--example-0-197" name="robot.api.logger.warn--source--example-0-197"></a><span class="sd">    """</span>
+</span><span id="robot.api.logger.warn--source--line-0-198"><a id="robot.api.logger.warn--source--example-0-198" name="robot.api.logger.warn--source--example-0-198"></a>    <span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="s2">"WARN"</span><span class="p">,</span> <span class="n">html</span><span class="p">,</span> <span class="n">console</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -11182,31 +11646,93 @@ for now, but <code>also_console</code> will be deprecated and removed in the fut
     <div class="doc doc-contents ">
 
         <p>Writes the message to the log file using the <code>ERROR</code> level.</p>
-<p>:param msg: The message to be logged. Converted to string automatically.
-:param html: When set to <code>True</code>, the message is considered to be HTML.
-:param console: When <code>False</code>, the message is not logged to the console.
-    New in Robot Framework 7.4.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>msg</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The message to be logged. Converted to string automatically.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>html</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When set to <code>True</code>, the message is considered to be HTML.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>console</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>False</code>, the message is not logged to the console.
+New in Robot Framework 7.4.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/api/logger.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.error--source--example-0-196">196</a></span>
-<span class="normal"><a href="#robot.api.logger.error--source--example-0-197">197</a></span>
-<span class="normal"><a href="#robot.api.logger.error--source--example-0-198">198</a></span>
-<span class="normal"><a href="#robot.api.logger.error--source--example-0-199">199</a></span>
-<span class="normal"><a href="#robot.api.logger.error--source--example-0-200">200</a></span>
-<span class="normal"><a href="#robot.api.logger.error--source--example-0-201">201</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.error--source--example-0-201">201</a></span>
 <span class="normal"><a href="#robot.api.logger.error--source--example-0-202">202</a></span>
 <span class="normal"><a href="#robot.api.logger.error--source--example-0-203">203</a></span>
-<span class="normal"><a href="#robot.api.logger.error--source--example-0-204">204</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.error--source--line-0-196"><a id="robot.api.logger.error--source--example-0-196" name="robot.api.logger.error--source--example-0-196"></a><span class="k">def</span><span class="w"> </span><span class="nf">error</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">html</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">console</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
-</span><span id="robot.api.logger.error--source--line-0-197"><a id="robot.api.logger.error--source--example-0-197" name="robot.api.logger.error--source--example-0-197"></a><span class="w">    </span><span class="sd">"""Writes the message to the log file using the ``ERROR`` level.</span>
-</span><span id="robot.api.logger.error--source--line-0-198"><a id="robot.api.logger.error--source--example-0-198" name="robot.api.logger.error--source--example-0-198"></a>
-</span><span id="robot.api.logger.error--source--line-0-199"><a id="robot.api.logger.error--source--example-0-199" name="robot.api.logger.error--source--example-0-199"></a><span class="sd">    :param msg: The message to be logged. Converted to string automatically.</span>
-</span><span id="robot.api.logger.error--source--line-0-200"><a id="robot.api.logger.error--source--example-0-200" name="robot.api.logger.error--source--example-0-200"></a><span class="sd">    :param html: When set to ``True``, the message is considered to be HTML.</span>
-</span><span id="robot.api.logger.error--source--line-0-201"><a id="robot.api.logger.error--source--example-0-201" name="robot.api.logger.error--source--example-0-201"></a><span class="sd">    :param console: When ``False``, the message is not logged to the console.</span>
-</span><span id="robot.api.logger.error--source--line-0-202"><a id="robot.api.logger.error--source--example-0-202" name="robot.api.logger.error--source--example-0-202"></a><span class="sd">        New in Robot Framework 7.4.</span>
-</span><span id="robot.api.logger.error--source--line-0-203"><a id="robot.api.logger.error--source--example-0-203" name="robot.api.logger.error--source--example-0-203"></a><span class="sd">    """</span>
-</span><span id="robot.api.logger.error--source--line-0-204"><a id="robot.api.logger.error--source--example-0-204" name="robot.api.logger.error--source--example-0-204"></a>    <span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="s2">"ERROR"</span><span class="p">,</span> <span class="n">html</span><span class="p">,</span> <span class="n">console</span><span class="p">)</span>
+<span class="normal"><a href="#robot.api.logger.error--source--example-0-204">204</a></span>
+<span class="normal"><a href="#robot.api.logger.error--source--example-0-205">205</a></span>
+<span class="normal"><a href="#robot.api.logger.error--source--example-0-206">206</a></span>
+<span class="normal"><a href="#robot.api.logger.error--source--example-0-207">207</a></span>
+<span class="normal"><a href="#robot.api.logger.error--source--example-0-208">208</a></span>
+<span class="normal"><a href="#robot.api.logger.error--source--example-0-209">209</a></span>
+<span class="normal"><a href="#robot.api.logger.error--source--example-0-210">210</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.error--source--line-0-201"><a id="robot.api.logger.error--source--example-0-201" name="robot.api.logger.error--source--example-0-201"></a><span class="k">def</span><span class="w"> </span><span class="nf">error</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">html</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">console</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+</span><span id="robot.api.logger.error--source--line-0-202"><a id="robot.api.logger.error--source--example-0-202" name="robot.api.logger.error--source--example-0-202"></a><span class="w">    </span><span class="sd">"""Writes the message to the log file using the `ERROR` level.</span>
+</span><span id="robot.api.logger.error--source--line-0-203"><a id="robot.api.logger.error--source--example-0-203" name="robot.api.logger.error--source--example-0-203"></a>
+</span><span id="robot.api.logger.error--source--line-0-204"><a id="robot.api.logger.error--source--example-0-204" name="robot.api.logger.error--source--example-0-204"></a><span class="sd">    Args:</span>
+</span><span id="robot.api.logger.error--source--line-0-205"><a id="robot.api.logger.error--source--example-0-205" name="robot.api.logger.error--source--example-0-205"></a><span class="sd">        msg: The message to be logged. Converted to string automatically.</span>
+</span><span id="robot.api.logger.error--source--line-0-206"><a id="robot.api.logger.error--source--example-0-206" name="robot.api.logger.error--source--example-0-206"></a><span class="sd">        html: When set to `True`, the message is considered to be HTML.</span>
+</span><span id="robot.api.logger.error--source--line-0-207"><a id="robot.api.logger.error--source--example-0-207" name="robot.api.logger.error--source--example-0-207"></a><span class="sd">        console: When `False`, the message is not logged to the console.</span>
+</span><span id="robot.api.logger.error--source--line-0-208"><a id="robot.api.logger.error--source--example-0-208" name="robot.api.logger.error--source--example-0-208"></a><span class="sd">            New in Robot Framework 7.4.</span>
+</span><span id="robot.api.logger.error--source--line-0-209"><a id="robot.api.logger.error--source--example-0-209" name="robot.api.logger.error--source--example-0-209"></a><span class="sd">    """</span>
+</span><span id="robot.api.logger.error--source--line-0-210"><a id="robot.api.logger.error--source--example-0-210" name="robot.api.logger.error--source--example-0-210"></a>    <span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="s2">"ERROR"</span><span class="p">,</span> <span class="n">html</span><span class="p">,</span> <span class="n">console</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -11236,39 +11762,101 @@ for now, but <code>also_console</code> will be deprecated and removed in the fut
     <div class="doc doc-contents ">
 
         <p>Writes the message to the console.</p>
-<p>:param msg: The message to be logged. Converted to string automatically.
-:param newline: When <code>True</code>, a newline character is automatically added
-    to the message.
-:param stream: Name of the standard stream to write the message to.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>msg</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The message to be logged. Converted to string automatically.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>newline</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>True</code>, a newline character is automatically added
+to the message.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>stream</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" title="typing.Literal" href="https://docs.python.org/3/library/typing.html#typing.Literal">Literal</a>[&#39;stdout&#39;, &#39;stderr&#39;]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Name of the standard stream to write the message to.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;stdout&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/api/logger.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.console--source--example-0-207">207</a></span>
-<span class="normal"><a href="#robot.api.logger.console--source--example-0-208">208</a></span>
-<span class="normal"><a href="#robot.api.logger.console--source--example-0-209">209</a></span>
-<span class="normal"><a href="#robot.api.logger.console--source--example-0-210">210</a></span>
-<span class="normal"><a href="#robot.api.logger.console--source--example-0-211">211</a></span>
-<span class="normal"><a href="#robot.api.logger.console--source--example-0-212">212</a></span>
-<span class="normal"><a href="#robot.api.logger.console--source--example-0-213">213</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.logger.console--source--example-0-213">213</a></span>
 <span class="normal"><a href="#robot.api.logger.console--source--example-0-214">214</a></span>
 <span class="normal"><a href="#robot.api.logger.console--source--example-0-215">215</a></span>
 <span class="normal"><a href="#robot.api.logger.console--source--example-0-216">216</a></span>
 <span class="normal"><a href="#robot.api.logger.console--source--example-0-217">217</a></span>
 <span class="normal"><a href="#robot.api.logger.console--source--example-0-218">218</a></span>
-<span class="normal"><a href="#robot.api.logger.console--source--example-0-219">219</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.console--source--line-0-207"><a id="robot.api.logger.console--source--example-0-207" name="robot.api.logger.console--source--example-0-207"></a><span class="k">def</span><span class="w"> </span><span class="nf">console</span><span class="p">(</span>
-</span><span id="robot.api.logger.console--source--line-0-208"><a id="robot.api.logger.console--source--example-0-208" name="robot.api.logger.console--source--example-0-208"></a>    <span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
-</span><span id="robot.api.logger.console--source--line-0-209"><a id="robot.api.logger.console--source--example-0-209" name="robot.api.logger.console--source--example-0-209"></a>    <span class="n">newline</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-</span><span id="robot.api.logger.console--source--line-0-210"><a id="robot.api.logger.console--source--example-0-210" name="robot.api.logger.console--source--example-0-210"></a>    <span class="n">stream</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"stdout"</span><span class="p">,</span> <span class="s2">"stderr"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"stdout"</span><span class="p">,</span>
-</span><span id="robot.api.logger.console--source--line-0-211"><a id="robot.api.logger.console--source--example-0-211" name="robot.api.logger.console--source--example-0-211"></a><span class="p">):</span>
-</span><span id="robot.api.logger.console--source--line-0-212"><a id="robot.api.logger.console--source--example-0-212" name="robot.api.logger.console--source--example-0-212"></a><span class="w">    </span><span class="sd">"""Writes the message to the console.</span>
-</span><span id="robot.api.logger.console--source--line-0-213"><a id="robot.api.logger.console--source--example-0-213" name="robot.api.logger.console--source--example-0-213"></a>
-</span><span id="robot.api.logger.console--source--line-0-214"><a id="robot.api.logger.console--source--example-0-214" name="robot.api.logger.console--source--example-0-214"></a><span class="sd">    :param msg: The message to be logged. Converted to string automatically.</span>
-</span><span id="robot.api.logger.console--source--line-0-215"><a id="robot.api.logger.console--source--example-0-215" name="robot.api.logger.console--source--example-0-215"></a><span class="sd">    :param newline: When ``True``, a newline character is automatically added</span>
-</span><span id="robot.api.logger.console--source--line-0-216"><a id="robot.api.logger.console--source--example-0-216" name="robot.api.logger.console--source--example-0-216"></a><span class="sd">        to the message.</span>
-</span><span id="robot.api.logger.console--source--line-0-217"><a id="robot.api.logger.console--source--example-0-217" name="robot.api.logger.console--source--example-0-217"></a><span class="sd">    :param stream: Name of the standard stream to write the message to.</span>
-</span><span id="robot.api.logger.console--source--line-0-218"><a id="robot.api.logger.console--source--example-0-218" name="robot.api.logger.console--source--example-0-218"></a><span class="sd">    """</span>
-</span><span id="robot.api.logger.console--source--line-0-219"><a id="robot.api.logger.console--source--example-0-219" name="robot.api.logger.console--source--example-0-219"></a>    <span class="n">librarylogger</span><span class="o">.</span><span class="n">console</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">newline</span><span class="p">,</span> <span class="n">stream</span><span class="p">)</span>
+<span class="normal"><a href="#robot.api.logger.console--source--example-0-219">219</a></span>
+<span class="normal"><a href="#robot.api.logger.console--source--example-0-220">220</a></span>
+<span class="normal"><a href="#robot.api.logger.console--source--example-0-221">221</a></span>
+<span class="normal"><a href="#robot.api.logger.console--source--example-0-222">222</a></span>
+<span class="normal"><a href="#robot.api.logger.console--source--example-0-223">223</a></span>
+<span class="normal"><a href="#robot.api.logger.console--source--example-0-224">224</a></span>
+<span class="normal"><a href="#robot.api.logger.console--source--example-0-225">225</a></span>
+<span class="normal"><a href="#robot.api.logger.console--source--example-0-226">226</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.logger.console--source--line-0-213"><a id="robot.api.logger.console--source--example-0-213" name="robot.api.logger.console--source--example-0-213"></a><span class="k">def</span><span class="w"> </span><span class="nf">console</span><span class="p">(</span>
+</span><span id="robot.api.logger.console--source--line-0-214"><a id="robot.api.logger.console--source--example-0-214" name="robot.api.logger.console--source--example-0-214"></a>    <span class="n">msg</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+</span><span id="robot.api.logger.console--source--line-0-215"><a id="robot.api.logger.console--source--example-0-215" name="robot.api.logger.console--source--example-0-215"></a>    <span class="n">newline</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="robot.api.logger.console--source--line-0-216"><a id="robot.api.logger.console--source--example-0-216" name="robot.api.logger.console--source--example-0-216"></a>    <span class="n">stream</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"stdout"</span><span class="p">,</span> <span class="s2">"stderr"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"stdout"</span><span class="p">,</span>
+</span><span id="robot.api.logger.console--source--line-0-217"><a id="robot.api.logger.console--source--example-0-217" name="robot.api.logger.console--source--example-0-217"></a><span class="p">):</span>
+</span><span id="robot.api.logger.console--source--line-0-218"><a id="robot.api.logger.console--source--example-0-218" name="robot.api.logger.console--source--example-0-218"></a><span class="w">    </span><span class="sd">"""Writes the message to the console.</span>
+</span><span id="robot.api.logger.console--source--line-0-219"><a id="robot.api.logger.console--source--example-0-219" name="robot.api.logger.console--source--example-0-219"></a>
+</span><span id="robot.api.logger.console--source--line-0-220"><a id="robot.api.logger.console--source--example-0-220" name="robot.api.logger.console--source--example-0-220"></a><span class="sd">    Args:</span>
+</span><span id="robot.api.logger.console--source--line-0-221"><a id="robot.api.logger.console--source--example-0-221" name="robot.api.logger.console--source--example-0-221"></a><span class="sd">        msg: The message to be logged. Converted to string automatically.</span>
+</span><span id="robot.api.logger.console--source--line-0-222"><a id="robot.api.logger.console--source--example-0-222" name="robot.api.logger.console--source--example-0-222"></a><span class="sd">        newline: When `True`, a newline character is automatically added</span>
+</span><span id="robot.api.logger.console--source--line-0-223"><a id="robot.api.logger.console--source--example-0-223" name="robot.api.logger.console--source--example-0-223"></a><span class="sd">            to the message.</span>
+</span><span id="robot.api.logger.console--source--line-0-224"><a id="robot.api.logger.console--source--example-0-224" name="robot.api.logger.console--source--example-0-224"></a><span class="sd">        stream: Name of the standard stream to write the message to.</span>
+</span><span id="robot.api.logger.console--source--line-0-225"><a id="robot.api.logger.console--source--example-0-225" name="robot.api.logger.console--source--example-0-225"></a><span class="sd">    """</span>
+</span><span id="robot.api.logger.console--source--line-0-226"><a id="robot.api.logger.console--source--example-0-226" name="robot.api.logger.console--source--example-0-226"></a>    <span class="n">librarylogger</span><span class="o">.</span><span class="n">console</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">newline</span><span class="p">,</span> <span class="n">stream</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
